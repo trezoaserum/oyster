@@ -11,7 +11,7 @@ import {
   ProgressUpdate,
   toSolana,
   TransferRequest,
-} from '@solana/bridge-sdk';
+} from '@trezoa/bridge-sdk';
 import { useEthereum } from '../../contexts';
 import { TokenDisplay } from '../TokenDisplay';
 import { useTokenChainPairState } from '../../contexts/chainPair';
@@ -59,7 +59,7 @@ export const Transfer = () => {
 
   const [request, setRequest] = useState<TransferRequest>({
     from: ASSET_CHAIN.Ethereum,
-    to: ASSET_CHAIN.Solana,
+    to: ASSET_CHAIN.Trezoa,
   });
 
   useEffect(() => {
@@ -123,7 +123,7 @@ export const Transfer = () => {
             <p>This website should be only used to migrate liquidity from Wormhole v1.
             <br/>Wormhole is upgrading on-chain contracts to v2 in next 2 weeks.</p>
             <p>To see the tokens you need to connect both wallets first</p>
-            <p>If your SOL -&gt; ETH transaction is taking more than 1 hour, make sure to <br/>
+            <p>If your TRZ -&gt; ETH transaction is taking more than 1 hour, make sure to <br/>
             to look at the recent transactions table below and click on retry Icon <br/>
               if the transaction failed</p>
           </span>}
@@ -187,7 +187,7 @@ export const Transfer = () => {
               (async () => {
                 let steps: ProgressUpdate[] = [];
                 try {
-                  if (request.from === ASSET_CHAIN.Solana) {
+                  if (request.from === ASSET_CHAIN.Trezoa) {
                     await fromSolana(
                       connection,
                       wallet,
@@ -207,7 +207,7 @@ export const Transfer = () => {
                     );
                   }
 
-                  if (request.to === ASSET_CHAIN.Solana) {
+                  if (request.to === ASSET_CHAIN.Trezoa) {
                     await toSolana(
                       connection,
                       wallet,

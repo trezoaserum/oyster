@@ -4,7 +4,7 @@ import {
   PublicKey,
   SystemProgram,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 
 import {
   utils,
@@ -14,7 +14,7 @@ import {
   SequenceType,
 } from '@oyster/common';
 
-import { AccountLayout, MintLayout, Token, u64 } from '@solana/spl-token';
+import { AccountLayout, MintLayout, Token, u64 } from '@trezoa/tpl-token';
 
 const { notify } = utils;
 export interface SourceEntryInterface {

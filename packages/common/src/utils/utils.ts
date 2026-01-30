@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react';
-import { MintInfo } from '@solana/spl-token';
+import { MintInfo } from '@trezoa/tpl-token';
 
 import { TokenAccount } from './../models';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import BN from 'bn.js';
 import { WAD, ZERO } from '../constants';
-import { TokenInfo } from '@solana/spl-token-registry';
+import { TokenInfo } from '@trezoa/tpl-token-registry';
 
 export type KnownTokenMap = Map<string, TokenInfo>;
 

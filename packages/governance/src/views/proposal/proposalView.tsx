@@ -12,7 +12,7 @@ import ReactMarkdown from 'react-markdown';
 
 import { ProposalStateBadge } from './components/header/proposalStateBadge';
 import { contexts } from '@oyster/common';
-import { MintInfo } from '@solana/spl-token';
+import { MintInfo } from '@trezoa/tpl-token';
 import { InstructionCard } from './components/instruction/instructionCard';
 import { NewInstructionCard } from './components/instruction/newInstructionCard';
 

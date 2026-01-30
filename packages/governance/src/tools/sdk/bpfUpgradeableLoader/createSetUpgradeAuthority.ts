@@ -1,5 +1,5 @@
 import { utils } from '@oyster/common';
-import { PublicKey, TransactionInstruction } from '@solana/web3.js';
+import { PublicKey, TransactionInstruction } from '@trezoa/web3.js';
 
 export async function createSetUpgradeAuthority(
   programId: PublicKey,

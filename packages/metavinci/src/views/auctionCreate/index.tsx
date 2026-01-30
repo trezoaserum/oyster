@@ -35,8 +35,8 @@ import {
   WinnerLimitType,
 } from '@oyster/common';
 import { getAssetCostToStore, LAMPORT_MULTIPLIER } from '../../utils/assets';
-import { Connection, ParsedAccountData, PublicKey } from '@solana/web3.js';
-import { MintLayout, TOKEN_PROGRAM_ID } from '@solana/spl-token';
+import { Connection, ParsedAccountData, PublicKey } from '@trezoa/web3.js';
+import { MintLayout, TOKEN_PROGRAM_ID } from '@trezoa/tpl-token';
 import { useHistory, useParams } from 'react-router-dom';
 import { useUserArts } from '../../hooks';
 import Masonry from 'react-masonry-css';
@@ -51,7 +51,7 @@ import {
   SCHEMA,
   WinningConfig,
   WinningConstraint,
-} from '../../models/metaplex';
+} from '../../models/trezoaplex';
 import { serialize } from 'borsh';
 import moment from 'moment';
 import {
@@ -415,7 +415,7 @@ const CategoryStep = (props: {
       <Row className="call-to-action">
         <h2>List an item</h2>
         <p>
-          First time listing on Metaplex? <a>Read our sellers' guide.</a>
+          First time listing on Trezoaplex? <a>Read our sellers' guide.</a>
         </p>
       </Row>
       <Row>
@@ -1502,7 +1502,7 @@ const WaitingStep = (props: {
     <div style={{ marginTop: 70 }}>
       <Progress type="circle" percent={progress} />
       <div className="waiting-title">
-        Your creation is being listed with Metaplex...
+        Your creation is being listed with Trezoaplex...
       </div>
       <div className="waiting-subtitle">This can take up to 30 seconds.</div>
     </div>
@@ -1520,11 +1520,11 @@ const Congrats = (props: {
 
   const newTweetURL = () => {
     const params = {
-      text: "I've created a new NFT auction on Metaplex, check it out!",
+      text: "I've created a new NFT auction on Trezoaplex, check it out!",
       url: `${window.location.origin}/#/auction/${props.auction?.auction.toString()}`,
-      hashtags: "NFT,Crypto,Metaplex",
-      // via: "Metaplex",
-      related: "Metaplex,Solana",
+      hashtags: "NFT,Crypto,Trezoaplex",
+      // via: "Trezoaplex",
+      related: "Trezoaplex,Trezoa",
     }
     const queryParams = new URLSearchParams(params).toString()
     return `https://twitter.com/intent/tweet?${queryParams}`

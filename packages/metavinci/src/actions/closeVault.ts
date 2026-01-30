@@ -3,12 +3,12 @@ import {
   Connection,
   PublicKey,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { utils, actions, models } from '@oyster/common';
 
-import { AccountLayout } from '@solana/spl-token';
+import { AccountLayout } from '@trezoa/tpl-token';
 import BN from 'bn.js';
-import { METAPLEX_PREFIX } from '../models/metaplex';
+import { METAPLEX_PREFIX } from '../models/trezoaplex';
 const {
   createTokenAccount,
   activateVault,
@@ -55,7 +55,7 @@ export async function closeVault(
   const auctionManagerKey: PublicKey = (
     await PublicKey.findProgramAddress(
       [Buffer.from(METAPLEX_PREFIX), auctionKey.toBuffer()],
-      PROGRAM_IDS.metaplex,
+      PROGRAM_IDS.trezoaplex,
     )
   )[0];
 

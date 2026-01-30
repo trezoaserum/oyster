@@ -2,7 +2,7 @@ import {
   AccountInfo,
   PublicKey,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { deserializeBorsh, ParsedAccountBase } from '@oyster/common';
 
 import { BinaryReader, BinaryWriter } from 'borsh';

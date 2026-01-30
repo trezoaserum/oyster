@@ -6,8 +6,8 @@ import {
   ParsedAccountData,
   PublicKey,
   TransactionInstruction,
-} from '@solana/web3.js';
-import { Token } from '@solana/spl-token';
+} from '@trezoa/web3.js';
+import { Token } from '@trezoa/tpl-token';
 import React from 'react';
 import { formDefaults } from '../../../../tools/forms';
 import { validateTokenAccount } from '../../../../tools/validators/accounts/token';

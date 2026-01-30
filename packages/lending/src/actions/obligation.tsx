@@ -3,7 +3,7 @@ import {
   PublicKey,
   SystemProgram,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { utils } from '@oyster/common';
 import { LendingObligationLayout } from '../models';
 const { LENDING_PROGRAM_ID } = utils;

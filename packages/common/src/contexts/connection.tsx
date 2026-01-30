@@ -11,7 +11,7 @@ import {
   Transaction,
   TransactionInstruction,
   TransactionSignature,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { notify } from '../utils/notifications';
 import { ExplorerLink } from '../components/ExplorerLink';
@@ -20,7 +20,7 @@ import {
   TokenInfo,
   TokenListProvider,
   ENV as ChainId,
-} from '@solana/spl-token-registry';
+} from '@trezoa/tpl-token-registry';
 import {
   SendTransactionError,
   SignTransactionError,
@@ -84,7 +84,7 @@ const ConnectionContext = React.createContext<ConnectionConfig>({
 });
 
 enum ASSET_CHAIN {
-  Solana = 1,
+  Trezoa = 1,
   Ethereum = 2,
 }
 
@@ -128,7 +128,7 @@ export function ConnectionProvider({ children = undefined as any }) {
       // WORMHOLE TOKEN NEEDED
       list.push({
         address: "66CgfJQoZkpkrEgC1z4vFJcSFc4V6T5HqbjSSNuqcNJz",
-        chainId: ASSET_CHAIN.Solana,
+        chainId: ASSET_CHAIN.Trezoa,
         decimals: 9,
         logoURI: "https://assets.coingecko.com/coins/images/15500/thumb/ibbtc.png?1621077589",
         name: "Interest Bearing Bitcoin (Wormhole)",
@@ -149,7 +149,7 @@ export function ConnectionProvider({ children = undefined as any }) {
 
   setProgramIds(env);
 
-  // The websocket library solana/web3.js uses closes its websocket connection when the subscription list
+  // The websocket library trezoa/web3.js uses closes its websocket connection when the subscription list
   // is empty after opening its first time, preventing subsequent subscriptions from receiving responses.
   // This is a hack to prevent the list from every getting empty
   useEffect(() => {
@@ -414,7 +414,7 @@ export const sendTransaction = async (
         notify({
           message: `Transaction hasn't been confirmed within ${
             DEFAULT_TIMEOUT / 1000
-          }s. Please check on Solana Explorer`,
+          }s. Please check on Trezoa Explorer`,
           description: (
             <>
               <ExplorerLink

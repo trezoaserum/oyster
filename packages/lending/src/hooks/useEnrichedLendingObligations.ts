@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLendingObligations } from './useLendingObligations';
 import {
@@ -8,7 +8,7 @@ import {
 } from '../models/lending';
 import { useLendingReserves } from './useLendingReserves';
 
-import { MintInfo } from '@solana/spl-token';
+import { MintInfo } from '@trezoa/tpl-token';
 import { simulateMarketOrderFill, useMarkets } from '../contexts/market';
 
 import { contexts, utils, ParsedAccount } from '@oyster/common';

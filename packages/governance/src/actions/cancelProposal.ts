@@ -1,4 +1,4 @@
-import { Account, TransactionInstruction } from '@solana/web3.js';
+import { Account, TransactionInstruction } from '@trezoa/web3.js';
 import { ParsedAccount } from '@oyster/common';
 
 import { Proposal } from '../models/accounts';

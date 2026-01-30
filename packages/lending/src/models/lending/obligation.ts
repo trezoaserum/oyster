@@ -4,7 +4,7 @@ import {
   SYSVAR_CLOCK_PUBKEY,
   SYSVAR_RENT_PUBKEY,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import BN from 'bn.js';
 import * as BufferLayout from 'buffer-layout';
 import { LendingInstruction } from '.';

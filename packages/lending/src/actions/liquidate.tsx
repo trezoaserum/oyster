@@ -3,7 +3,7 @@ import {
   Connection,
   PublicKey,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import {
   contexts,
   utils,
@@ -17,7 +17,7 @@ import {
   LendingReserve,
 } from './../models/lending/reserve';
 import { liquidateInstruction } from './../models/lending/liquidate';
-import { AccountLayout } from '@solana/spl-token';
+import { AccountLayout } from '@trezoa/tpl-token';
 import { LendingMarket, LendingObligation } from '../models';
 const { cache } = contexts.Accounts;
 const { approve } = models;

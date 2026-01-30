@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ButtonProps, Radio } from 'antd';
 import { Form, Input } from 'antd';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 
 import { LABELS } from '../../../constants';
 import { ParsedAccount, useMint } from '@oyster/common';

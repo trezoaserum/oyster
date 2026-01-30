@@ -4,7 +4,7 @@ import { useBorrowingPower } from '../../hooks';
 import { calculateBorrowAPY, LendingReserve } from '../../models/lending';
 import { Button } from 'antd';
 import { Link } from 'react-router-dom';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { LABELS } from '../../constants';
 import { useMidPriceInUSD } from '../../contexts/market';
 const { formatNumber, formatPct } = utils;

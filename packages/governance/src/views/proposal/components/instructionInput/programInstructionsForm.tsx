@@ -1,13 +1,13 @@
 import { Form, FormInstance } from 'antd';
 import { ParsedAccount } from '@oyster/common';
 import { Governance, Realm } from '../../../../models/accounts';
-import { TransactionInstruction } from '@solana/web3.js';
+import { TransactionInstruction } from '@trezoa/web3.js';
 import React, { useState } from 'react';
 
 import { formDefaults } from '../../../../tools/forms';
 import { ProgramUpgradeForm } from './programUpgradeForm';
 import { AnchorIdlSetBufferForm } from './anchorIdlSetBufferForm';
-import { useAnchorIdlAccount } from '../../../../tools/anchor/anchorHooks';
+import { useAnchorIdlAccount } from '../../../../tools/trezoaanchor/anchorHooks';
 
 import { InstructionSelector, InstructionType } from './instructionSelector';
 import {

@@ -5,7 +5,7 @@ import {
   TransactionInstruction,
   PublicKey,
   SystemProgram,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 
 const { notify } = utils;
 

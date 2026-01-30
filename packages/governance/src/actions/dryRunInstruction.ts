@@ -1,7 +1,7 @@
 import { InstructionData } from '../models/accounts';
 import { RpcContext } from '../models/api';
 import { simulateTransaction } from '@oyster/common';
-import { Transaction } from '@solana/web3.js';
+import { Transaction } from '@trezoa/web3.js';
 
 export async function dryRunInstruction(
   { connection, wallet }: RpcContext,

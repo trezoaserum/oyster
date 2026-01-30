@@ -4,10 +4,10 @@ import {
   PublicKey,
   SystemProgram,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { utils, actions, createMint } from '@oyster/common';
 
-import { AccountLayout, MintLayout } from '@solana/spl-token';
+import { AccountLayout, MintLayout } from '@trezoa/tpl-token';
 const { createTokenAccount, initVault, MAX_VAULT_SIZE, VAULT_PREFIX } = actions;
 
 // This command creates the external pricing oracle a vault

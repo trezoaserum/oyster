@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 
-import { KeyedAccountInfo, PublicKey } from '@solana/web3.js';
+import { KeyedAccountInfo, PublicKey } from '@trezoa/web3.js';
 
 import { ParsedAccount } from '@oyster/common';
 import { BorshAccountParser } from '../models/serialisation';

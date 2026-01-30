@@ -33,8 +33,8 @@ import {
   LAMPORT_MULTIPLIER,
   solanaToUSD,
 } from '../../utils/assets';
-import { Connection, PublicKey } from '@solana/web3.js';
-import { MintLayout } from '@solana/spl-token';
+import { Connection, PublicKey } from '@trezoa/web3.js';
+import { MintLayout } from '@trezoa/tpl-token';
 import { useHistory, useParams } from 'react-router-dom';
 import { cleanName } from '../../utils/utils';
 
@@ -174,7 +174,7 @@ const CategoryStep = (props: {
       <Row className="call-to-action">
         <h2>Create a new item</h2>
         <p>
-          First time creating on Metaplex? <a>Read our creators’ guide.</a>
+          First time creating on Trezoaplex? <a>Read our creators’ guide.</a>
         </p>
       </Row>
       <Row>
@@ -635,7 +635,7 @@ const LaunchStep = (props: {
       ...files,
       new File([JSON.stringify(metadata)], 'metadata.json'),
     ]).then(async lamports => {
-      const sol = lamports / LAMPORT_MULTIPLIER;
+      const trz = lamports / LAMPORT_MULTIPLIER;
 
       // TODO: cache this and batch in one call
       const [mintRent, metadataRent, nameSymbolRent] = await rentCall;
@@ -650,7 +650,7 @@ const LaunchStep = (props: {
         (metadataRent + nameSymbolRent + mintRent) / LAMPORT_MULTIPLIER;
 
       // TODO: add fees based on number of transactions and signers
-      setCost(sol + additionalSol);
+      setCost(trz + additionalSol);
     });
   }, [...files, setCost]);
 
@@ -716,7 +716,7 @@ const LaunchStep = (props: {
           onClick={props.confirm}
           className="action-btn"
         >
-          Pay with SOL
+          Pay with TRZ
         </Button>
         <Button
           disabled={true}
@@ -765,11 +765,11 @@ const Congrats = (props: {
 
   const newTweetURL = () => {
     const params = {
-      text: "I've created a new NFT artwork on Metaplex, check it out!",
+      text: "I've created a new NFT artwork on Trezoaplex, check it out!",
       url: `${window.location.origin}/#/art/${props.nft?.metadataAccount.toString()}`,
-      hashtags: "NFT,Crypto,Metaplex",
-      // via: "Metaplex",
-      related: "Metaplex,Solana",
+      hashtags: "NFT,Crypto,Trezoaplex",
+      // via: "Trezoaplex",
+      related: "Trezoaplex,Trezoa",
     }
     const queryParams = new URLSearchParams(params).toString()
     return `https://twitter.com/intent/tweet?${queryParams}`

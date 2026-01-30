@@ -1,10 +1,10 @@
 import { programIds, sendTransactionWithRetry, sleep } from '@oyster/common';
-import { WalletAdapter } from '@solana/wallet-base';
+import { WalletAdapter } from '@trezoa/wallet-base';
 import { ethers } from 'ethers';
 import { WormholeFactory } from '../../contracts/WormholeFactory';
 import { bridgeAuthorityKey } from './../helpers';
-import { Connection, PublicKey, SystemProgram } from '@solana/web3.js';
-import { Token } from '@solana/spl-token';
+import { Connection, PublicKey, SystemProgram } from '@trezoa/web3.js';
+import { Token } from '@trezoa/tpl-token';
 import { ProgressUpdate, TransferRequest } from './interface';
 import BN from 'bn.js';
 import { createLockAssetInstruction } from '../lock';
@@ -97,7 +97,7 @@ export const fromSolana = async (
       );
 
       setProgress({
-        message: 'Waiting for Solana approval...',
+        message: 'Waiting for Trezoa approval...',
         type: 'user',
         group,
         step: counter++,
@@ -118,7 +118,7 @@ export const fromSolana = async (
         undefined,
         () => {
           setProgress({
-            message: 'Executing Solana Transaction',
+            message: 'Executing Trezoa Transaction',
             type: 'wait',
             group,
             step: counter++,
@@ -140,7 +140,7 @@ export const fromSolana = async (
 
         let group = 'Lock assets';
         const solConfirmationMessage = (current: number) =>
-          `Awaiting Solana confirmations: ${current} out of 32`;
+          `Awaiting Trezoa confirmations: ${current} out of 32`;
         let replaceMessage = false;
         let slotUpdateListener = connection.onSlotChange(slot => {
           if (unsubscribed) {

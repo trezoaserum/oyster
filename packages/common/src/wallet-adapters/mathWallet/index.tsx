@@ -1,6 +1,6 @@
 import EventEmitter from 'eventemitter3';
-import { PublicKey, Transaction } from '@solana/web3.js';
-import { WalletAdapter } from '@solana/wallet-base';
+import { PublicKey, Transaction } from '@trezoa/web3.js';
+import { WalletAdapter } from '@trezoa/wallet-base';
 import { notify } from '../../utils/notifications';
 
 export class MathWalletAdapter extends EventEmitter implements WalletAdapter {
@@ -39,8 +39,8 @@ export class MathWalletAdapter extends EventEmitter implements WalletAdapter {
   }
 
   private get _provider() {
-    if ((window as any)?.solana?.isMathWallet) {
-      return (window as any).solana;
+    if ((window as any)?.trezoa?.isMathWallet) {
+      return (window as any).trezoa;
     }
     return undefined;
   }

@@ -15,7 +15,7 @@ import {
 } from '@oyster/common';
 import { useEffect, useState } from 'react';
 import { useMeta } from '../contexts';
-import { AuctionManager, BidRedemptionTicket } from '../models/metaplex';
+import { AuctionManager, BidRedemptionTicket } from '../models/trezoaplex';
 
 export enum AuctionViewState {
   Live = '0',

@@ -9,7 +9,7 @@ import {
   TransactionInstruction,
   Connection,
   Transaction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import React from 'react';
 import { DEFAULT_TX_TIMEOUT, sendTransaction2 } from './sdk/core/connection';
 
@@ -61,7 +61,7 @@ export async function sendTransactionWithNotifications(
         notify({
           message: `Transaction hasn't been confirmed within ${
             DEFAULT_TX_TIMEOUT / 1000
-          }s. Please check on Solana Explorer`,
+          }s. Please check on Trezoa Explorer`,
           description: (
             <>
               <ExplorerLink

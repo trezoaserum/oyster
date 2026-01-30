@@ -9,7 +9,7 @@ import React, {
 } from 'react';
 
 import { useWallet, useLocalStorageState } from '@oyster/common';
-import { WalletAdapter } from '@solana/wallet-base';
+import { WalletAdapter } from '@trezoa/wallet-base';
 import { TokenList, TokenInfo } from '@uniswap/token-lists';
 import { ethers } from 'ethers';
 import { MetamaskWalletAdapter } from '../wallet-adapters/metamask';
@@ -17,7 +17,7 @@ import { Button, Modal } from 'antd';
 import { WalletConnectWalletAdapter } from '../wallet-adapters/wallet-connect';
 
 const ASSETS_URL =
-  'https://raw.githubusercontent.com/solana-labs/oyster/main/assets/wallets/';
+  'https://raw.githubusercontent.com/trezoa-team/oyster/main/assets/wallets/';
 export const ETH_WALLET_PROVIDERS = [
   {
     name: 'Metamask',

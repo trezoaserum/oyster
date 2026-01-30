@@ -1,6 +1,6 @@
-// Copied from Explorer code https://github.com/solana-labs/solana/blob/master/explorer/src/validators/accounts/upgradeable-program.ts
+// Copied from Explorer code https://github.com/trezoa-team/trezoa/blob/master/explorer/src/validators/accounts/upgradeable-program.ts
 
-import { ParsedAccountData, AccountInfo, PublicKey } from '@solana/web3.js';
+import { ParsedAccountData, AccountInfo, PublicKey } from '@trezoa/web3.js';
 
 import { type, number, literal, nullable, Infer, create } from 'superstruct';
 import { PublicKeyFromString } from '../pubkey';

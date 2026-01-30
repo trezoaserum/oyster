@@ -13,7 +13,7 @@ import {
   useConnectionConfig,
   useUserAccounts,
 } from '@oyster/common';
-import { TokenInfo } from '@solana/spl-token-registry';
+import { TokenInfo } from '@trezoa/tpl-token-registry';
 import {
   ASSET_CHAIN,
   filterModalEthTokens,
@@ -21,15 +21,15 @@ import {
 } from '../utils/assets';
 import { useEthereum } from './ethereum';
 import { BigNumber } from 'bignumber.js';
-import { AssetMeta, WrappedAssetFactory } from '@solana/bridge-sdk';
-import { WormholeFactory } from '@solana/bridge-sdk';
+import { AssetMeta, WrappedAssetFactory } from '@trezoa/bridge-sdk';
+import { WormholeFactory } from '@trezoa/bridge-sdk';
 import {
   bridgeAuthorityKey,
   TransferRequestInfo,
   wrappedAssetMintKey,
-} from '@solana/bridge-sdk';
+} from '@trezoa/bridge-sdk';
 import { useBridge } from './bridge';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { ethers } from 'ethers';
 import { deriveERC20Address } from '../utils/helpers';
 
@@ -65,14 +65,14 @@ const isValidAddress = (address: string) => {
 };
 
 export const toChainSymbol = (chain: number | null) => {
-  if (chain === ASSET_CHAIN.Solana) {
-    return 'SOL';
+  if (chain === ASSET_CHAIN.Trezoa) {
+    return 'TRZ';
   }
   return 'ETH';
 };
 
 function getDefaultTokens(tokens: TokenInfo[], search: string) {
-  let defaultChain = 'SOL';
+  let defaultChain = 'TRZ';
   let defaultToken = tokens[0].symbol;
 
   const nameToToken = tokens.reduce((map, item) => {
@@ -83,7 +83,7 @@ function getDefaultTokens(tokens: TokenInfo[], search: string) {
   if (search) {
     const urlParams = new URLSearchParams(search);
     const from = urlParams.get('from');
-    defaultChain = from === 'SOL' ? from : 'ETH';
+    defaultChain = from === 'TRZ' ? from : 'ETH';
     const token = urlParams.get('token') || defaultToken;
     if (nameToToken.has(token)) {
       defaultToken = token;
@@ -129,7 +129,7 @@ export const useCurrencyLeg = (mintAddress: string) => {
       let decimals = 0;
 
       //console.log({ chain, solToken, ethToken });
-      if (chain === ASSET_CHAIN.Solana) {
+      if (chain === ASSET_CHAIN.Trezoa) {
         if (!solToken && ethToken) {
           try {
             const bridgeId = programIds().wormhole.pubkey;
@@ -183,12 +183,12 @@ export const useCurrencyLeg = (mintAddress: string) => {
           balance: new BigNumber(currentAccount?.info.amount.toNumber() || 0),
           allowance: new ethers.utils.BigNumber(0),
           decimals: solToken?.decimals || decimals,
-          isWrapped: assetMeta.chain != ASSET_CHAIN.Solana,
+          isWrapped: assetMeta.chain != ASSET_CHAIN.Trezoa,
           chainID: assetMeta.chain,
           assetAddress: assetMeta.address,
           mint: solToken?.address || mintKeyAddress,
         };
-        // console.log({ info }, 'sol');
+        // console.log({ info }, 'trz');
         setInfo(info);
       }
 
@@ -340,10 +340,10 @@ export function TokenChainPairProvider({ children = null as any }) {
       return;
     }
     setChainA(
-      defaultChain === 'ETH' ? ASSET_CHAIN.Ethereum : ASSET_CHAIN.Solana,
+      defaultChain === 'ETH' ? ASSET_CHAIN.Ethereum : ASSET_CHAIN.Trezoa,
     );
     setChainB(
-      defaultChain === 'SOL' ? ASSET_CHAIN.Ethereum : ASSET_CHAIN.Solana,
+      defaultChain === 'TRZ' ? ASSET_CHAIN.Ethereum : ASSET_CHAIN.Trezoa,
     );
 
     setMintAddress(

@@ -22,7 +22,7 @@ import {
   PartiallyDecodedInstruction,
   PublicKey,
   RpcResponseAndContext,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import {
   bridgeAuthorityKey,
   LockupStatus,
@@ -30,7 +30,7 @@ import {
   SolanaBridge,
   TransferOutProposalLayout,
   WormholeFactory,
-} from '@solana/bridge-sdk';
+} from '@trezoa/bridge-sdk';
 
 import bs58 from 'bs58';
 import {
@@ -110,7 +110,7 @@ const queryOwnWrappedMetaTransactions = async (
     for (const ls of lockups) {
       const txhash = ls.lockupAddress.toBase58();
       let assetAddress: string = '';
-      if (ls.assetChain !== ASSET_CHAIN.Solana) {
+      if (ls.assetChain !== ASSET_CHAIN.Trezoa) {
         assetAddress = Buffer.from(ls.assetAddress.slice(12)).toString('hex');
       } else {
         assetAddress = new PublicKey(ls.assetAddress).toBase58();
@@ -126,7 +126,7 @@ const queryOwnWrappedMetaTransactions = async (
         address: assetAddress,
         decimals: 9,
         txhash,
-        explorer: `https://explorer.solana.com/address/${txhash}`,
+        explorer: `https://explorer.trezoa.com/address/${txhash}`,
         lockup: ls,
         status:
           ls.status === LockupStatus.UNCLAIMED_VAA
@@ -178,7 +178,7 @@ const queryWrappedMetaTransactions = async (
       if (acc.account.data.length === TransferOutProposalLayout.span) {
         const metaTransfer = TransferOutProposalLayout.decode(acc.account.data);
         let assetAddress: string = '';
-        if (metaTransfer.assetChain !== ASSET_CHAIN.Solana) {
+        if (metaTransfer.assetChain !== ASSET_CHAIN.Trezoa) {
           assetAddress = Buffer.from(
             metaTransfer.assetAddress.slice(12),
           ).toString('hex');
@@ -203,7 +203,7 @@ const queryWrappedMetaTransactions = async (
           address: assetAddress,
           decimals: 9,
           txhash,
-          explorer: `https://explorer.solana.com/address/${txhash}`,
+          explorer: `https://explorer.trezoa.com/address/${txhash}`,
           lockup: metaTransfer,
         });
       }
@@ -341,7 +341,7 @@ export const useWormholeTransactions = (tokenAccounts: TokenAccount[]) => {
         const provider = new ethers.providers.Web3Provider(
           (window as any).ethereum,
         );
-        // query wrapped assets that were imported to solana from other chains
+        // query wrapped assets that were imported to trezoa from other chains
         queryOwnWrappedMetaTransactions(
           authorityKey,
           connection,

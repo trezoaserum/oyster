@@ -1,4 +1,4 @@
-import { MintInfo } from '@solana/spl-token';
+import { MintInfo } from '@trezoa/tpl-token';
 import { BigNumber } from 'bignumber.js';
 import BN from 'bn.js';
 

@@ -1,6 +1,6 @@
-import { Connection, PublicKey } from '@solana/web3.js';
+import { Connection, PublicKey } from '@trezoa/web3.js';
 import { useEffect, useMemo, useState } from 'react';
-import { MintLayout, AccountLayout } from '@solana/spl-token';
+import { MintLayout, AccountLayout } from '@trezoa/tpl-token';
 import { utils, models, contexts } from '@oyster/common';
 import { PoolInfo } from '../models';
 const { programIds } = utils;

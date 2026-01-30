@@ -1,4 +1,4 @@
-import { PublicKey, TransactionInstruction, Account } from '@solana/web3.js';
+import { PublicKey, TransactionInstruction, Account } from '@trezoa/web3.js';
 import { models, TokenAccount } from '@oyster/common';
 import { withDepositGoverningTokens } from '../models/withDepositGoverningTokens';
 import { sendTransactionWithNotifications } from '../tools/transactions';

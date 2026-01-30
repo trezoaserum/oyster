@@ -5,7 +5,7 @@ import {
   SYSVAR_CLOCK_PUBKEY,
   SYSVAR_RENT_PUBKEY,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { programIds } from '../utils/ids';
 import { deserializeBorsh } from './../utils/borsh';
 import { serialize } from 'borsh';
@@ -111,7 +111,7 @@ export class AuctionData {
   authority: PublicKey;
   /// Pubkey of the resource being bid on.
   resource: PublicKey;
-  /// Token mint for the SPL token being used to bid
+  /// Token mint for the TPL token being used to bid
   tokenMint: PublicKey;
   /// The time the last bid was placed, used to keep track of auction timing.
   lastBid: BN | null;
@@ -221,7 +221,7 @@ class CreateAuctionArgs {
   endAuctionAt: BN | null;
   /// Gap time is how much time after the previous bid where the auction ends. See AuctionData.
   auctionGap: BN | null;
-  /// Token mint for the SPL token used for bidding.
+  /// Token mint for the TPL token used for bidding.
   tokenMint: PublicKey;
   /// Authority
   authority: PublicKey;

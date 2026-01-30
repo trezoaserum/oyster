@@ -11,7 +11,7 @@ const { Storage } = require('@google-cloud/storage');
 const os = require('os');
 const fs = require('fs');
 const crypto = require('crypto');
-const { Account, Connection } = require('@solana/web3.js');
+const { Account, Connection } = require('@trezoa/web3.js');
 const mimeType = require('mime-types');
 const fetch = require('node-fetch');
 
@@ -19,9 +19,9 @@ const storage = new Storage();
 const BUCKET_NAME = 'us.artifacts.principal-lane-200702.appspot.com';
 const FOLDER_NAME = 'arweave';
 const ARWEAVE_KEYNAME = 'arweave.json';
-const SOLANA_KEYNAME = 'arweave-sol-container.json';
-const CLUSTER = 'https://devnet.solana.com';
-//const CLUSTER = 'https://api.mainnet-beta.solana.com';
+const SOLANA_KEYNAME = 'arweave-trz-container.json';
+const CLUSTER = 'https://devnet.trezoa.com';
+//const CLUSTER = 'https://api.mainnet-beta.trezoa.com';
 const SYSTEM = '11111111111111111111111111111111';
 const MEMO = 'MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr';
 const KEYHOLDER = {};
@@ -131,7 +131,7 @@ exports.uploadFile = async (req, res) => {
               val,
             );
             console.log('I got the transaction');
-            // We expect the first command to be a SOL send from them to our holding account.
+            // We expect the first command to be a TRZ send from them to our holding account.
             // Then after that it's memos of sha256 hashes of file contents.
             const expectedSend =
               transaction.transaction.message.instructions[0];
@@ -226,7 +226,7 @@ exports.uploadFile = async (req, res) => {
       { filepath: RESERVED_TXN_MANIFEST, status: SUCCESS },
     ];
     const fields = await Promise.all(fieldPromises);
-    const anchor = (await arweaveConnection.api.get('tx_anchor')).data;
+    const trezoaanchor = (await arweaveConnection.api.get('tx_anchor')).data;
 
     console.log('The one guy is ' + fields.map(f => f.name).join(','));
     const txn = fields.find(f => f.name === 'transaction');
@@ -243,14 +243,14 @@ exports.uploadFile = async (req, res) => {
     const conversionRates = JSON.parse(
       await (
         await fetch(
-          'https://api.coingecko.com/api/v3/simple/price?ids=solana,arweave&vs_currencies=usd',
+          'https://api.coingecko.com/api/v3/simple/price?ids=trezoa,arweave&vs_currencies=usd',
         )
       ).text(),
     );
 
-    // To figure out how much solana is required, multiply ar byte cost by this number
+    // To figure out how much trezoa is required, multiply ar byte cost by this number
     const arMultiplier =
-      conversionRates.arweave.usd / conversionRates.solana.usd;
+      conversionRates.arweave.usd / conversionRates.trezoa.usd;
 
     const paths = {};
     for (let i = 0; i < filepaths.length; i++) {
@@ -306,7 +306,7 @@ exports.uploadFile = async (req, res) => {
           runningTotal -= costToStoreInSolana * LAMPORT_MULTIPLIER;
           if (runningTotal > 0) {
             const transaction = await arweaveConnection.createTransaction(
-              { data: data, last_tx: anchor },
+              { data: data, last_tx: trezoaanchor },
               arweaveWallet,
             );
             transaction.addTag('Content-Type', mime);
@@ -331,7 +331,7 @@ exports.uploadFile = async (req, res) => {
             body.messages.push({
               filename,
               status: FAIL,
-              error: `Not enough funds provided to push this file, you need at least ${costToStoreInSolana} SOL or ${costSize} AR`,
+              error: `Not enough funds provided to push this file, you need at least ${costToStoreInSolana} TRZ or ${costSize} AR`,
             });
           }
         } catch (e) {

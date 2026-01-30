@@ -3,7 +3,7 @@ import { InputType, useSliderInput, useUserBalance } from '../../hooks';
 import { LendingReserve } from '../../models/lending';
 import { Card, Slider } from 'antd';
 import { deposit } from '../../actions/deposit';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import './style.less';
 import { LABELS, marks } from '../../constants';
 import CollateralInput from '../CollateralInput';

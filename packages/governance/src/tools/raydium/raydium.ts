@@ -1,9 +1,9 @@
-import { TOKEN_PROGRAM_ID } from '@solana/spl-token';
+import { TOKEN_PROGRAM_ID } from '@trezoa/tpl-token';
 import {
   PublicKey,
   SYSVAR_CLOCK_PUBKEY,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { nu64, struct, u8 } from 'buffer-layout';
 
 export function addLiquidityInstructionV4(

@@ -8,7 +8,7 @@ import { ExclamationCircleOutlined } from '@ant-design/icons';
 
 import { withdrawGoverningTokens } from '../../../actions/withdrawGoverningTokens';
 
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { useWalletTokenOwnerRecord } from '../../../hooks/apiHooks';
 import { useRpcContext } from '../../../hooks/useRpcContext';
 

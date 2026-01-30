@@ -13,15 +13,15 @@ import {
   sendTransactionWithRetry,
 } from '@oyster/common';
 import React from 'react';
-import { MintLayout, Token } from '@solana/spl-token';
-import { WalletAdapter } from '@solana/wallet-base';
+import { MintLayout, Token } from '@trezoa/tpl-token';
+import { WalletAdapter } from '@trezoa/wallet-base';
 import {
   Account,
   Connection,
   PublicKey,
   SystemProgram,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import crypto from 'crypto';
 import { getAssetCostToStore } from '../utils/assets';
 import { AR_SOL_HOLDER_ID } from '../utils/ids';
@@ -244,7 +244,7 @@ export const mintNFT = async (
     );
 
     notify({
-      message: 'Art created on Solana',
+      message: 'Art created on Trezoa',
       description: (
         <a href={arweaveLink} target="_blank">
           Arweave Link

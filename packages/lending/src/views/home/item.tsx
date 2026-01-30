@@ -6,7 +6,7 @@ import {
 } from '../../models/lending';
 
 import { Link } from 'react-router-dom';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { TotalItem } from '../../models';
 import { contexts, hooks, utils, TokenIcon } from '@oyster/common';
 const { wadToLamports, formatNumber, fromLamports, formatPct } = utils;

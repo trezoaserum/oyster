@@ -9,7 +9,7 @@ import {
 import { LendingReserve } from '../../models/lending';
 import { Button, Card, Typography } from 'antd';
 import { Link } from 'react-router-dom';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { LABELS } from '../../constants';
 import { hooks, utils } from '@oyster/common';
 const { useTokenName } = hooks;

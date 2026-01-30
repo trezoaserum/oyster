@@ -4,7 +4,7 @@ import {
   SystemProgram,
   SYSVAR_RENT_PUBKEY,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import * as BufferLayout from 'buffer-layout';
 import { padBuffer, wrappedAssetMetaKey } from './helpers';
 

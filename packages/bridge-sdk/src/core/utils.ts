@@ -1,10 +1,10 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { keccak256 } from 'ethers/utils';
 import { utils } from '@oyster/common';
 
 export const WRAPPED_MASTER = '9A5e27995309a03f8B583feBdE7eF289FcCdC6Ae';
 
-// derive the ERC20 address of a Solana SPL asset wrapped on ETH.
+// derive the ERC20 address of a Trezoa TPL asset wrapped on ETH.
 export function deriveERC20Address(key: PublicKey) {
   const { wormhole } = utils.programIds();
 

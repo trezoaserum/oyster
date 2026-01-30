@@ -6,7 +6,7 @@ import { LABELS } from '../../../constants';
 import { hooks } from '@oyster/common';
 import { ExclamationCircleOutlined } from '@ant-design/icons';
 import { depositGoverningTokens } from '../../../actions/depositGoverningTokens';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { useRpcContext } from '../../../hooks/useRpcContext';
 
 const { useAccountByMint } = hooks;

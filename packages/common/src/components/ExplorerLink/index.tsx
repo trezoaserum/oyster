@@ -1,7 +1,7 @@
 import React from 'react';
 import { Typography } from 'antd';
 import { shortenAddress } from '../../utils/utils';
-import { Connection, PublicKey } from '@solana/web3.js';
+import { Connection, PublicKey } from '@trezoa/web3.js';
 import { useConnectionConfig } from '../../contexts';
 
 import { getExplorerUrl } from '../../utils/explorer';

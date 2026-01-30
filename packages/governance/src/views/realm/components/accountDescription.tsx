@@ -8,7 +8,7 @@ import {
   contexts,
 } from '@oyster/common';
 
-import { MintInfo } from '@solana/spl-token';
+import { MintInfo } from '@trezoa/tpl-token';
 import { formatMintNaturalAmountAsDecimal } from '../../../tools/units';
 const { useMint } = contexts.Accounts;
 

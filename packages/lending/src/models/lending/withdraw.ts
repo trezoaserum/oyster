@@ -2,7 +2,7 @@ import {
   PublicKey,
   SYSVAR_CLOCK_PUBKEY,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import BN from 'bn.js';
 import * as BufferLayout from 'buffer-layout';
 import { LendingInstruction } from './lending';
@@ -13,8 +13,8 @@ const { TOKEN_PROGRAM_ID, LENDING_PROGRAM_ID } = utils;
 
 export const withdrawInstruction = (
   collateralAmount: number | BN,
-  from: PublicKey, // Collateral input SPL Token account. $authority can transfer $liquidity_amount
-  to: PublicKey, // Liquidity output SPL Token account,
+  from: PublicKey, // Collateral input TPL Token account. $authority can transfer $liquidity_amount
+  to: PublicKey, // Liquidity output TPL Token account,
   reserveAccount: PublicKey,
   collateralMint: PublicKey,
   reserveSupply: PublicKey,

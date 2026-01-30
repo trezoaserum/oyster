@@ -1,4 +1,4 @@
-import { PublicKey, TransactionInstruction } from '@solana/web3.js';
+import { PublicKey, TransactionInstruction } from '@trezoa/web3.js';
 
 import { withCreateProposal } from '../models/withCreateProposal';
 import { withAddSignatory } from '../models/withAddSignatory';

@@ -4,7 +4,7 @@ import { hooks, utils, TokenIcon } from '@oyster/common';
 import { calculateDepositAPY, LendingReserve } from '../../../models/lending';
 import { Button } from 'antd';
 import { Link } from 'react-router-dom';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { LABELS } from '../../../constants';
 const { formatNumber, formatPct } = utils;
 const { useTokenName } = hooks;

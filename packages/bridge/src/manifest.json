@@ -1,6 +1,6 @@
 {
-  "name": "Wormhole Solana Bridge",
-  "short_name": "Wormhole Solana Bridge",
+  "name": "Wormhole Trezoa Bridge",
+  "short_name": "Wormhole Trezoa Bridge",
   "display": "standalone",
   "start_url": "./",
   "theme_color": "#002140",

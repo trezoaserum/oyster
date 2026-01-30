@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { Card } from 'antd';
-import { LAMPORTS_PER_SOL } from '@solana/web3.js';
+import { LAMPORTS_PER_SOL } from '@trezoa/web3.js';
 import { LABELS } from '../../constants';
 import { contexts, utils, ConnectButton } from '@oyster/common';
 const { useConnection } = contexts.Connection;

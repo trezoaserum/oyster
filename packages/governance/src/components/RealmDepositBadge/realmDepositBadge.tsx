@@ -6,7 +6,7 @@ import {
   formatMintNaturalAmountAsDecimal,
   formatMintVoteWeight,
 } from '../../tools/units';
-import { MintInfo } from '@solana/spl-token';
+import { MintInfo } from '@trezoa/tpl-token';
 
 const { useMint } = contexts.Accounts;
 

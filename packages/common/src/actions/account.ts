@@ -1,11 +1,11 @@
-import { AccountLayout, MintLayout, Token } from '@solana/spl-token';
+import { AccountLayout, MintLayout, Token } from '@trezoa/tpl-token';
 import {
   Account,
   PublicKey,
   SystemProgram,
   SYSVAR_RENT_PUBKEY,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import {
   SPL_ASSOCIATED_TOKEN_ACCOUNT_PROGRAM_ID,
   TOKEN_PROGRAM_ID,
@@ -229,7 +229,7 @@ export function createTokenAccount(
   return account;
 }
 
-// TODO: check if one of to accounts needs to be native sol ... if yes unwrap it ...
+// TODO: check if one of to accounts needs to be native trz ... if yes unwrap it ...
 export function findOrCreateAccountByMint(
   payer: PublicKey,
   owner: PublicKey,

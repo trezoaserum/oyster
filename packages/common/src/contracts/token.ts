@@ -1,11 +1,11 @@
-import { MintLayout, AccountLayout, Token } from '@solana/spl-token';
+import { MintLayout, AccountLayout, Token } from '@trezoa/tpl-token';
 import {
   Connection,
   PublicKey,
   Transaction,
   Account,
   SystemProgram,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 
 export const mintNFT = async (
   connection: Connection,
@@ -13,7 +13,7 @@ export const mintNFT = async (
     publicKey: PublicKey;
     signTransaction: (tx: Transaction) => Transaction;
   },
-  // SOL account
+  // TRZ account
   owner: PublicKey,
 ) => {
   const TOKEN_PROGRAM_ID = new PublicKey(

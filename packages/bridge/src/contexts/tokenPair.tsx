@@ -5,11 +5,11 @@ import React, {
   useMemo,
   useState,
 } from 'react';
-import { MintInfo } from '@solana/spl-token';
+import { MintInfo } from '@trezoa/tpl-token';
 import { useHistory, useLocation } from 'react-router-dom';
 import bs58 from 'bs58';
 import { TokenAccount } from '@oyster/common';
-import { TokenInfo } from '@solana/spl-token-registry';
+import { TokenInfo } from '@trezoa/tpl-token-registry';
 import {
   useConnection,
   useConnectionConfig,
@@ -223,7 +223,7 @@ const isValidAddress = (address: string) => {
 };
 
 function getDefaultTokens(tokens: TokenInfo[], search: string) {
-  let defaultBase = 'SOL';
+  let defaultBase = 'TRZ';
   let defaultQuote = 'USDC';
 
   const nameToToken = tokens.reduce((map, item) => {

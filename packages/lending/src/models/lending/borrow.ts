@@ -2,7 +2,7 @@ import {
   PublicKey,
   SYSVAR_CLOCK_PUBKEY,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import BN from 'bn.js';
 import * as BufferLayout from 'buffer-layout';
 import { LendingInstruction } from './lending';
@@ -22,9 +22,9 @@ export enum BorrowAmountType {
 ///                     $authority can transfer $collateral_amount
 ///   1. `[writable]` Destination liquidity token account, minted by borrow reserve liquidity mint
 ///   2. `[]` Deposit reserve account.
-///   3. `[writable]` Deposit reserve collateral supply SPL Token account
+///   3. `[writable]` Deposit reserve collateral supply TPL Token account
 ///   4. `[writable]` Borrow reserve account.
-///   5. `[writable]` Borrow reserve liquidity supply SPL Token account
+///   5. `[writable]` Borrow reserve liquidity supply TPL Token account
 ///   6. `[writable]` Obligation
 ///   7. `[writable]` Obligation token mint
 ///   8. `[writable]` Obligation token output
@@ -39,8 +39,8 @@ export enum BorrowAmountType {
 export const borrowInstruction = (
   amount: number | BN,
   amountType: BorrowAmountType,
-  from: PublicKey, // Collateral input SPL Token account. $authority can transfer $collateralAmount
-  to: PublicKey, // Liquidity output SPL Token account,
+  from: PublicKey, // Collateral input TPL Token account. $authority can transfer $collateralAmount
+  to: PublicKey, // Liquidity output TPL Token account,
   depositReserve: PublicKey,
   depositReserveCollateralSupply: PublicKey,
   ownerFeeReceiver: PublicKey,

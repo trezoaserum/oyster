@@ -12,7 +12,7 @@ const { Content } = Layout;
 
 
 export enum ArtworkViewState {
-  Metaplex = '0',
+  Trezoaplex = '0',
   Owned = '1',
   Created = '2',
 }
@@ -20,7 +20,7 @@ export enum ArtworkViewState {
 export const ArtworksView = () => {
   const ownedMetadata = useUserArts();
   const { metadata } = useMeta();
-  const [activeKey, setActiveKey] = useState(ArtworkViewState.Metaplex);
+  const [activeKey, setActiveKey] = useState(ArtworkViewState.Trezoaplex);
   const breakpointColumnsObj = {
     default: 4,
     1100: 3,
@@ -28,7 +28,7 @@ export const ArtworksView = () => {
     500: 1,
   };
 
-  const items = activeKey === ArtworkViewState.Metaplex ? metadata : ownedMetadata.map(m => m.metadata);
+  const items = activeKey === ArtworkViewState.Trezoaplex ? metadata : ownedMetadata.map(m => m.metadata);
 
   const artworkGrid = <Masonry
       breakpointCols={breakpointColumnsObj}
@@ -60,7 +60,7 @@ export const ArtworksView = () => {
             >
               <TabPane
                 tab={<span className="tab-title">All</span>}
-                key={ArtworkViewState.Metaplex}
+                key={ArtworkViewState.Trezoaplex}
               >
                 {artworkGrid}
               </TabPane>

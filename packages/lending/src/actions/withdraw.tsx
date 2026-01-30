@@ -3,14 +3,14 @@ import {
   Connection,
   PublicKey,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { contexts, utils, actions, models, TokenAccount } from '@oyster/common';
 import {
   accrueInterestInstruction,
   LendingReserve,
   withdrawInstruction,
 } from './../models/lending';
-import { AccountLayout } from '@solana/spl-token';
+import { AccountLayout } from '@trezoa/tpl-token';
 const { approve } = models;
 const { findOrCreateAccountByMint } = actions;
 const { sendTransaction } = contexts.Connection;

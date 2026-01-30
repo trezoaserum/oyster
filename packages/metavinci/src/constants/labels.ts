@@ -1,12 +1,12 @@
 export const LABELS = {
   CONNECT_LABEL: 'Connect Wallet',
-  GIVE_SOL: 'Give me SOL',
+  GIVE_SOL: 'Give me TRZ',
   FAUCET_INFO:
-    'This faucet will help you fund your accounts outside of Solana main network.',
+    'This faucet will help you fund your accounts outside of Trezoa main network.',
   ACCOUNT_FUNDED: 'Account funded.',
   MENU_HOME: 'Home',
   MENU_FAUCET: 'Faucet',
-  APP_TITLE: 'Metaplex',
+  APP_TITLE: 'Trezoaplex',
   CONNECT_BUTTON: 'Connect',
   WALLET_TOOLTIP: 'Wallet public key',
   WALLET_BALANCE: 'Wallet balance',

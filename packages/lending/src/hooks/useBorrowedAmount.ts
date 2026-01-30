@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { useUserObligationByReserve } from './useUserObligationByReserve';
 
-import { MintInfo } from '@solana/spl-token';
+import { MintInfo } from '@trezoa/tpl-token';
 import { useLendingReserve } from './useLendingReserves';
 import { contexts, utils, ParsedAccount } from '@oyster/common';
 const { cache, getMultipleAccounts, MintParser, useMint } = contexts.Accounts;

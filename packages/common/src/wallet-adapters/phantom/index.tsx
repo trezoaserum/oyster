@@ -1,7 +1,7 @@
 import EventEmitter from 'eventemitter3';
-import { PublicKey, Transaction } from '@solana/web3.js';
+import { PublicKey, Transaction } from '@trezoa/web3.js';
 import { notify } from '../../utils/notifications';
-import { WalletAdapter } from '@solana/wallet-base';
+import { WalletAdapter } from '@trezoa/wallet-base';
 
 type PhantomEvent = 'disconnect' | 'connect';
 type PhantomRequestMethod =
@@ -74,8 +74,8 @@ export class PhantomWalletAdapter
     }
 
     let provider: PhantomProvider;
-    if ((window as any)?.solana?.isPhantom) {
-      provider = (window as any).solana;
+    if ((window as any)?.trezoa?.isPhantom) {
+      provider = (window as any).trezoa;
     } else {
       window.open('https://phantom.app/', '_blank');
       notify({

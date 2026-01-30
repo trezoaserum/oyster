@@ -5,7 +5,7 @@ import { ArtContent } from './../ArtContent';
 import './index.less';
 import { getCountdown } from '../../utils/utils';
 import { useArt } from '../../hooks';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 
 const { Meta } = Card;
 

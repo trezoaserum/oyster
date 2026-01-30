@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { useEffect, useMemo, useState } from 'react';
 import { useMarkets } from '../contexts/market';
 import { LendingReserve, reserveMarketCap } from '../models/lending';

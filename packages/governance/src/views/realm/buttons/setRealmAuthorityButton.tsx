@@ -3,7 +3,7 @@ import { ParsedAccount } from '@oyster/common';
 import React from 'react';
 import { Realm } from '../../../models/accounts';
 
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { useRpcContext } from '../../../hooks/useRpcContext';
 import { ModalFormAction } from '../../../components/ModalFormAction/modalFormAction';
 import { AccountFormItem } from '../../../components/AccountFormItem/accountFormItem';

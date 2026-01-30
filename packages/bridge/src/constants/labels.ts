@@ -1,13 +1,13 @@
 export const LABELS = {
   CONNECT_LABEL: 'Connect Wallet',
-  GIVE_SOL: 'Give me SOL',
+  GIVE_SOL: 'Give me TRZ',
   FAUCET_INFO:
-    'This faucet will help you fund your accounts outside of Solana main network.',
+    'This faucet will help you fund your accounts outside of Trezoa main network.',
   ACCOUNT_FUNDED: 'Account funded.',
   AUDIT_WARNING:
-    'Oyster is an unaudited software project used for internal purposes at the Solana Foundation. This app is not for public use.',
+    'Oyster is an unaudited software trezoa used for internal purposes at the TRZ Ledger Foundation. This app is not for public use.',
   FOOTER:
-    'This page was produced by the Solana Foundation ("SF") for internal educational and inspiration purposes only. SF does not encourage, induce or sanction the deployment, integration or use of Oyster or any similar application (including its code) in violation of applicable laws or regulations and hereby prohibits any such deployment, integration or use. Anyone using this code or a derivation thereof must comply with applicable laws and regulations when releasing related software.',
+    'This page was produced by the TRZ Ledger Foundation ("SF") for internal educational and inspiration purposes only. SF does not encourage, induce or sanction the deployment, integration or use of Oyster or any similar application (including its code) in violation of applicable laws or regulations and hereby prohibits any such deployment, integration or use. Anyone using this code or a derivation thereof must comply with applicable laws and regulations when releasing related software.',
   MENU_HOME: 'Home',
   MENU_FAUCET: 'Faucet',
   APP_TITLE: 'Wormhole',

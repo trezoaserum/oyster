@@ -3,7 +3,7 @@ import {
   Connection,
   PublicKey,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import {
   actions,
   ParsedAccount,
@@ -20,7 +20,7 @@ import {
   sendTransactionWithRetry,
 } from '@oyster/common';
 
-import { AccountLayout, MintLayout, Token } from '@solana/spl-token';
+import { AccountLayout, MintLayout, Token } from '@trezoa/tpl-token';
 import { AuctionView, AuctionViewItem } from '../hooks';
 import {
   EditionType,
@@ -32,7 +32,7 @@ import {
   redeemOpenEditionBid,
   WinningConfig,
   WinningConstraint,
-} from '../models/metaplex';
+} from '../models/trezoaplex';
 const { createTokenAccount } = actions;
 const { approve } = models;
 

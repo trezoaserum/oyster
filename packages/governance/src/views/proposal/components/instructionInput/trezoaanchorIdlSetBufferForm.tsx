@@ -1,13 +1,13 @@
 import { Form, FormInstance } from 'antd';
 import { ExplorerLink, ParsedAccount } from '@oyster/common';
 import { Governance } from '../../../../models/accounts';
-import { PublicKey, TransactionInstruction } from '@solana/web3.js';
+import { PublicKey, TransactionInstruction } from '@trezoa/web3.js';
 import React from 'react';
 
-import { createSetBuffer } from '../../../../tools/anchor/idlInstructions';
+import { createSetBuffer } from '../../../../tools/trezoaanchor/idlInstructions';
 
 import { formDefaults } from '../../../../tools/forms';
-import { useAnchorIdlAddress } from '../../../../tools/anchor/anchorHooks';
+import { useAnchorIdlAddress } from '../../../../tools/trezoaanchor/anchorHooks';
 import { AccountFormItem } from '../../../../components/AccountFormItem/accountFormItem';
 
 export const AnchorIdlSetBufferForm = ({

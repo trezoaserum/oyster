@@ -1,6 +1,6 @@
 import { ExclamationCircleOutlined } from '@ant-design/icons';
 import { ParsedAccount, contexts } from '@oyster/common';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { Button, Modal } from 'antd';
 import React from 'react';
 import { signOffProposal } from '../../../../actions/signOffProposal';

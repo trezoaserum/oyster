@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useUserObligations } from './useUserObligations';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 
 export function useUserObligationByReserve(
   borrowReserve?: string | PublicKey,

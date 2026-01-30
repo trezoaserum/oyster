@@ -1,4 +1,4 @@
-import { Connection, PublicKey } from '@solana/web3.js';
+import { Connection, PublicKey } from '@trezoa/web3.js';
 import * as bs58 from 'bs58';
 import { deserializeBorsh, ParsedAccount } from '@oyster/common';
 import { GOVERNANCE_SCHEMA } from './serialisation';

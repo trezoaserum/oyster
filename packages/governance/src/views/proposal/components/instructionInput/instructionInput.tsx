@@ -1,7 +1,7 @@
 import { PlusCircleOutlined } from '@ant-design/icons';
 import { ParsedAccount } from '@oyster/common';
 
-import { TransactionInstruction } from '@solana/web3.js';
+import { TransactionInstruction } from '@trezoa/web3.js';
 import { Button, Col, Form, Input, Modal, Row } from 'antd';
 import React from 'react';
 import { useState } from 'react';
@@ -45,7 +45,7 @@ export default function InstructionInput({
           <Input.TextArea
             value={instruction}
             onChange={e => updateInstruction(e.target.value)}
-            placeholder={`base64 encoded serialized Solana Instruction`}
+            placeholder={`base64 encoded serialized Trezoa Instruction`}
           />
         </Col>
         <Col span={2}>

@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { TokenSwapLayout, TokenSwapLayoutV1 } from '../models/tokenSwap';
 
 export const WRAPPED_SOL_MINT = new PublicKey(
@@ -167,6 +167,6 @@ export const programIds = () => {
     memo: MEMO_ID,
     vault: VAULT_ID,
     auction: AUCTION_ID,
-    metaplex: METAPLEX_ID,
+    trezoaplex: METAPLEX_ID,
   };
 };

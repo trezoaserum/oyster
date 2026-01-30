@@ -4,7 +4,7 @@ import { ParsedAccount } from '@oyster/common';
 import { Governance, Realm } from '../../../../models/accounts';
 import { GovernanceConfigForm } from './governanceConfigForm';
 import { InstructionType } from './instructionSelector';
-import { TransactionInstruction } from '@solana/web3.js';
+import { TransactionInstruction } from '@trezoa/web3.js';
 import { RealmConfigForm } from './realmConfigForm';
 
 export function getGovernanceInstructions(

@@ -46,7 +46,7 @@ export const AppLayout = React.memo((props: any) => {
         <Header className="App-Bar">
           <div className="app-title">
             <HomeLink></HomeLink>
-            <a href="https://github.com/solana-labs/solana-program-library/blob/master/governance/README.md">
+            <a href="https://github.com/trezoa-team/trezoa-program-library/blob/master/governance/README.md">
               Docs
             </a>
           </div>
@@ -66,7 +66,7 @@ const HomeLink = () => {
 
   return (
     <Link to={getHomeUrl(programId)}>
-      <img alt={`Solana Logo`} src={Logo} style={{ height: 40 }} />
+      <img alt={`Trezoa Logo`} src={Logo} style={{ height: 40 }} />
     </Link>
   );
 };

@@ -3,7 +3,7 @@ import { useLendingReserves } from './useLendingReserves';
 import { useEffect, useMemo, useState } from 'react';
 import { useMarkets } from '../contexts/market';
 import { calculateCollateralBalance } from './useCollateralBalance';
-import { MintInfo } from '@solana/spl-token';
+import { MintInfo } from '@trezoa/tpl-token';
 
 import {
   contexts,

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ButtonProps, Radio, Checkbox } from 'antd';
 import { Form } from 'antd';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 
 import { LABELS } from '../../../constants';
 

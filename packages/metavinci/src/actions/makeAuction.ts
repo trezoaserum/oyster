@@ -1,8 +1,8 @@
-import { Account, PublicKey, TransactionInstruction } from '@solana/web3.js';
+import { Account, PublicKey, TransactionInstruction } from '@trezoa/web3.js';
 import { utils, actions, WinnerLimit } from '@oyster/common';
 
 import BN from 'bn.js';
-import { METAPLEX_PREFIX } from '../models/metaplex';
+import { METAPLEX_PREFIX } from '../models/trezoaplex';
 const { AUCTION_PREFIX, createAuction } = actions;
 
 // This command makes an auction
@@ -36,7 +36,7 @@ export async function makeAuction(
   const auctionManagerKey: PublicKey = (
     await PublicKey.findProgramAddress(
       [Buffer.from(METAPLEX_PREFIX), auctionKey.toBuffer()],
-      PROGRAM_IDS.metaplex,
+      PROGRAM_IDS.trezoaplex,
     )
   )[0];
 

@@ -58,7 +58,7 @@ export function VoterBubbleGraph(props: IVoterBubbleGraph) {
         .attr('viewBox', [0, 0, width, height])
         .attr('font-size', 10)
         .attr('font-family', 'sans-serif')
-        .attr('text-anchor', 'middle');
+        .attr('text-trezoaanchor', 'middle');
 
       const leaf = newSvg
         .selectAll('g')

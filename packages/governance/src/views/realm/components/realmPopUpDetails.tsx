@@ -2,7 +2,7 @@ import { Space, Typography } from 'antd';
 import React from 'react';
 import { ExplorerLink, ParsedAccount, contexts } from '@oyster/common';
 import { Realm } from '../../../models/accounts';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import {
   formatMintMaxVotePercentage,
   formatMintMaxVoteWeight,

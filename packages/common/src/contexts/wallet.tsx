@@ -1,6 +1,6 @@
-import { WalletAdapter } from '@solana/wallet-base';
+import { WalletAdapter } from '@trezoa/wallet-base';
 
-import Wallet from '@project-serum/sol-wallet-adapter';
+import Wallet from '@trezoa-serum/trz-wallet-adapter';
 import { Button, Modal } from 'antd';
 import React, {
   useCallback,
@@ -16,11 +16,11 @@ import { SolongWalletAdapter } from '../wallet-adapters/solong';
 import { PhantomWalletAdapter } from '../wallet-adapters/phantom';
 import { TorusWalletAdapter } from '../wallet-adapters/torus';
 import { useLocation } from 'react-router';
-import { LedgerWalletAdapter } from '@solana/wallet-ledger';
+import { LedgerWalletAdapter } from '@trezoa/wallet-ledger';
 import {MathWalletAdapter} from "../wallet-adapters/mathWallet";
 
 const ASSETS_URL =
-  'https://raw.githubusercontent.com/solana-labs/oyster/main/assets/wallets/';
+  'https://raw.githubusercontent.com/trezoa-team/oyster/main/assets/wallets/';
 export const WALLET_PROVIDERS = [
   {
     name: 'Phantom',
@@ -62,8 +62,8 @@ export const WALLET_PROVIDERS = [
   // Solflare doesnt allow external connections for all apps
   // {
   //   name: "Solflare",
-  //   url: "https://solflare.com/access-wallet",
-  //   icon: `${ASSETS_URL}solflare.svg`,
+  //   url: "https://trzflare.com/access-wallet",
+  //   icon: `${ASSETS_URL}trzflare.svg`,
   // },
 ];
 

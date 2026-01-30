@@ -1,11 +1,11 @@
 import { Form, FormInstance } from 'antd';
 import { ExplorerLink, ParsedAccount } from '@oyster/common';
 import { Governance, Realm } from '../../../../models/accounts';
-import { TransactionInstruction } from '@solana/web3.js';
+import { TransactionInstruction } from '@trezoa/web3.js';
 import React from 'react';
 
 import { formDefaults } from '../../../../tools/forms';
-import { useAnchorIdlAddress } from '../../../../tools/anchor/anchorHooks';
+import { useAnchorIdlAddress } from '../../../../tools/trezoaanchor/anchorHooks';
 
 import { useRpcContext } from '../../../../hooks/useRpcContext';
 import { createSetRealmConfig } from '../../../../models/createSetRealmConfig';

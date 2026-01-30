@@ -5,7 +5,7 @@ import {
   SYSVAR_CLOCK_PUBKEY,
   SYSVAR_RENT_PUBKEY,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { serialize } from 'borsh';
 
 import {
@@ -167,7 +167,7 @@ export async function redeemLimitedEditionBid(
   instructions.push(
     new TransactionInstruction({
       keys,
-      programId: PROGRAM_IDS.metaplex,
+      programId: PROGRAM_IDS.trezoaplex,
       data,
     }),
   );

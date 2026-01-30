@@ -1,7 +1,7 @@
 import { Form, FormInstance, Spin } from 'antd';
 import { ExplorerLink, ParsedAccount } from '@oyster/common';
 import { Governance } from '../../../../models/accounts';
-import { PublicKey, TransactionInstruction } from '@solana/web3.js';
+import { PublicKey, TransactionInstruction } from '@trezoa/web3.js';
 
 import React from 'react';
 import { formDefaults } from '../../../../tools/forms';

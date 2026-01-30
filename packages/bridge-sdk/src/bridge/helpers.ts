@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { AssetMeta } from './meta';
 
 export const bridgeAuthorityKey = async (bridgeId: PublicKey) => {

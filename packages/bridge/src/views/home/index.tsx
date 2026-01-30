@@ -30,7 +30,7 @@ export const HomeView = () => {
             <img src={'/home/main-logo.svg'} />
           </div>
           <div>
-            Easily move any tokens between Ethereum and Solana <br /> with
+            Easily move any tokens between Ethereum and Trezoa <br /> with
             Wormhole’s bi-directional bridge
           </div>
           <div className={'grow-effect'}>

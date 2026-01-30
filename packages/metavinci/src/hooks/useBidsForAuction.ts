@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import {
   AuctionData,
   BidderMetadata,

@@ -12,8 +12,8 @@ import {
   useConnection,
   useWallet,
 } from '@oyster/common';
-import { PublicKey, TransactionInstruction, Account } from '@solana/web3.js';
-import { AccountInfo } from '@solana/spl-token';
+import { PublicKey, TransactionInstruction, Account } from '@trezoa/web3.js';
+import { AccountInfo } from '@trezoa/tpl-token';
 
 export const RenbtcDebugView = () => {
   const rentbtcMint = new PublicKey(

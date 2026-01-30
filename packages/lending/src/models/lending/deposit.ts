@@ -2,7 +2,7 @@ import {
   PublicKey,
   SYSVAR_CLOCK_PUBKEY,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import BN from 'bn.js';
 import * as BufferLayout from 'buffer-layout';
 import { calculateBorrowAPY } from './borrow';
@@ -18,8 +18,8 @@ const { TOKEN_PROGRAM_ID, LENDING_PROGRAM_ID } = utils;
 ///   0. `[writable]` Source liquidity token account. $authority can transfer $liquidity_amount
 ///   1. `[writable]` Destination collateral token account.
 ///   2. `[writable]` Reserve account.
-///   3. `[writable]` Reserve liquidity supply SPL Token account.
-///   4. `[writable]` Reserve collateral SPL Token mint.
+///   3. `[writable]` Reserve liquidity supply TPL Token account.
+///   4. `[writable]` Reserve collateral TPL Token mint.
 ///   5. `[]` Lending market account.
 ///   6. `[]` Derived lending market authority.
 ///   7. `[]` User transfer authority ($authority).
@@ -27,8 +27,8 @@ const { TOKEN_PROGRAM_ID, LENDING_PROGRAM_ID } = utils;
 ///   9. '[]` Token program id
 export const depositInstruction = (
   liquidityAmount: number | BN,
-  from: PublicKey, // Liquidity input SPL Token account. $authority can transfer $liquidity_amount
-  to: PublicKey, // Collateral output SPL Token account,
+  from: PublicKey, // Liquidity input TPL Token account. $authority can transfer $liquidity_amount
+  to: PublicKey, // Collateral output TPL Token account,
   lendingMarket: PublicKey,
   reserveAuthority: PublicKey,
   transferAuthority: PublicKey,

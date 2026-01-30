@@ -31,8 +31,8 @@ import {
   TokenAccount,
   useUserAccounts,
 } from '@oyster/common';
-import { MintInfo } from '@solana/spl-token';
-import { Connection, PublicKey, PublicKeyAndAccount } from '@solana/web3.js';
+import { MintInfo } from '@trezoa/tpl-token';
+import { Connection, PublicKey, PublicKeyAndAccount } from '@trezoa/web3.js';
 import BN from 'bn.js';
 import React, { useContext, useEffect, useState } from 'react';
 import {
@@ -44,7 +44,7 @@ import {
   getAuctionManagerKey,
   getBidderKeys,
   MetaplexKey,
-} from '../models/metaplex';
+} from '../models/trezoaplex';
 
 const { MetadataKey } = actions;
 export interface MetaContextState {
@@ -334,14 +334,14 @@ export function MetaProvider({ children = null as any }) {
       };
 
       const accounts = await connection.getProgramAccounts(
-        programIds().metaplex,
+        programIds().trezoaplex,
       );
       for (let i = 0; i < accounts.length; i++) {
         await processAuctionManagers(accounts[i]);
       }
 
       let subId = connection.onProgramAccountChange(
-        programIds().metaplex,
+        programIds().trezoaplex,
         async info => {
           const pubkey =
             typeof info.accountId === 'string'

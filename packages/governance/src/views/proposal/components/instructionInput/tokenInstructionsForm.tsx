@@ -1,7 +1,7 @@
 import { Form, FormInstance } from 'antd';
 import { ParsedAccount } from '@oyster/common';
 import { Governance, Realm } from '../../../../models/accounts';
-import { TransactionInstruction } from '@solana/web3.js';
+import { TransactionInstruction } from '@trezoa/web3.js';
 import React, { useState } from 'react';
 
 import { formDefaults } from '../../../../tools/forms';

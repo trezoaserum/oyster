@@ -3,10 +3,10 @@ import {
   Connection,
   PublicKey,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { utils, actions, models } from '@oyster/common';
 
-import { AccountLayout } from '@solana/spl-token';
+import { AccountLayout } from '@trezoa/tpl-token';
 import BN from 'bn.js';
 const { createTokenAccount, addTokenToInactiveVault, VAULT_PREFIX } = actions;
 const { approve } = models;

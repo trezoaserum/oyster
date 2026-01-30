@@ -11,7 +11,7 @@ import {
   SimulatedTransactionResponse,
   Transaction,
   TransactionSignature,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 
 import { IWallet } from '../../../models/api';
 

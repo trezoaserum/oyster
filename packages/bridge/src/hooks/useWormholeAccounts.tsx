@@ -13,14 +13,14 @@ import {
 import { WORMHOLE_PROGRAM_ID } from '../utils/ids';
 import { ASSET_CHAIN } from '../utils/assets';
 import { useEthereum } from '../contexts';
-import { Connection, PublicKey } from '@solana/web3.js';
+import { Connection, PublicKey } from '@trezoa/web3.js';
 import { models } from '@oyster/common';
-import { AccountInfo, MintInfo } from '@solana/spl-token';
+import { AccountInfo, MintInfo } from '@trezoa/tpl-token';
 import {
   bridgeAuthorityKey,
   wrappedAssetMintKey,
   WrappedMetaLayout,
-} from '@solana/bridge-sdk';
+} from '@trezoa/bridge-sdk';
 
 import bs58 from 'bs58';
 import {
@@ -73,7 +73,7 @@ const queryWrappedMetaAccounts = async (
   const assets = new Map<string, WrappedAssetMeta>();
   const assetsByMint = new Map<string, WrappedAssetMeta>();
 
-  // aggregate all assets that are not from Solana
+  // aggregate all assets that are not from Trezoa
   resp.result
     .map((acc: any) => ({
       publicKey: new PublicKey(acc.pubkey),
@@ -87,7 +87,7 @@ const queryWrappedMetaAccounts = async (
     .map((acc: any) => {
       if (acc.account.data.length === WrappedMetaLayout.span) {
         const metaAccount = WrappedMetaLayout.decode(acc.account.data);
-        if (metaAccount.chain !== ASSET_CHAIN.Solana) {
+        if (metaAccount.chain !== ASSET_CHAIN.Trezoa) {
           const assetAddress: string = new Buffer(
             metaAccount.address.slice(12),
           ).toString('hex');
@@ -152,7 +152,7 @@ const queryWrappedMetaAccounts = async (
       return;
     }
     asset.mint = cache.get(key);
-    asset.wrappedExplorer = `https://explorer.solana.com/address/${asset.mintKey}`;
+    asset.wrappedExplorer = `https://explorer.trezoa.com/address/${asset.mintKey}`;
 
     if (asset.mint) {
       asset.amount =
@@ -219,13 +219,13 @@ const queryCustodyAccounts = async (
     const asset = mint.pubkey.toBase58();
     return {
       address: asset,
-      chain: ASSET_CHAIN.Solana,
+      chain: ASSET_CHAIN.Trezoa,
       amount: fromLamports(token, mint.info),
       mintKey: asset,
       mint,
       decimals: 9,
       amountInUSD: 0,
-      explorer: `https://explorer.solana.com/address/${asset}`,
+      explorer: `https://explorer.trezoa.com/address/${asset}`,
     } as WrappedAssetMeta;
   });
 };
@@ -250,13 +250,13 @@ export const useWormholeAccounts = () => {
       // authority -> query for token accounts to get locked assets
       let authorityKey = await bridgeAuthorityKey(programIds().wormhole.pubkey);
 
-      // get all accounts that moved assets from solana to other chains
+      // get all accounts that moved assets from trezoa to other chains
       const custodyAccounts = await queryCustodyAccounts(
         authorityKey,
         connection,
       );
 
-      // query wrapped assets that were imported to solana from other chains
+      // query wrapped assets that were imported to trezoa from other chains
       queryWrappedMetaAccounts(authorityKey, connection, assets => {
         setExternalAssets(
           [...custodyAccounts, ...assets].sort(
@@ -265,7 +265,7 @@ export const useWormholeAccounts = () => {
         );
       }).then(() => setLoading(false));
 
-      // TODO: listen to solana accounts for updates
+      // TODO: listen to trezoa accounts for updates
 
       wormholeSubId = connection.onProgramAccountChange(
         WORMHOLE_PROGRAM_ID,

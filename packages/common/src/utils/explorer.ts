@@ -1,6 +1,6 @@
-import { Connection, PublicKey, Transaction } from '@solana/web3.js';
+import { Connection, PublicKey, Transaction } from '@trezoa/web3.js';
 import { ENDPOINTS } from '../contexts';
-import { ENV as ChainId } from '@solana/spl-token-registry';
+import { ENV as ChainId } from '@trezoa/tpl-token-registry';
 import base58 from 'bs58';
 
 export function getExplorerUrl(
@@ -37,7 +37,7 @@ export function getExplorerUrl(
     return cluster ? `?cluster=${cluster}` : '';
   };
 
-  return `https://explorer.solana.com/${itemType}/${viewTypeOrItemAddress}${getClusterUrlParam()}`;
+  return `https://explorer.trezoa.com/${itemType}/${viewTypeOrItemAddress}${getClusterUrlParam()}`;
 }
 
 /// Returns explorer inspector URL for the given transaction

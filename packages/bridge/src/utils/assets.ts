@@ -3,7 +3,7 @@ import {
   getVerboseTokenName,
   KnownTokenMap,
 } from '@oyster/common';
-import { TokenInfo } from '@solana/spl-token-registry';
+import { TokenInfo } from '@trezoa/tpl-token-registry';
 
 export const getAssetName = (
   parsedAssetAddress: string,
@@ -11,7 +11,7 @@ export const getAssetName = (
   solanaTokens: KnownTokenMap,
   ethTokens: KnownTokenMap,
 ) => {
-  if (assetChain === ASSET_CHAIN.Solana)
+  if (assetChain === ASSET_CHAIN.Trezoa)
     return getVerboseTokenName(solanaTokens, parsedAssetAddress);
   else return getVerboseTokenName(ethTokens, `0x${parsedAssetAddress}`);
 };
@@ -22,7 +22,7 @@ export const getAssetTokenSymbol = (
   solanaTokens: KnownTokenMap,
   ethTokens: KnownTokenMap,
 ) => {
-  if (assetChain === ASSET_CHAIN.Solana)
+  if (assetChain === ASSET_CHAIN.Trezoa)
     return getTokenName(solanaTokens, parsedAssetAddress);
   else return getTokenName(ethTokens, `0x${parsedAssetAddress}`);
 };
@@ -36,12 +36,12 @@ export const getAssetAmountInUSD = (
 };
 
 export enum ASSET_CHAIN {
-  Solana = 1,
+  Trezoa = 1,
   Ethereum = 2,
 }
 
 const CHAIN_NAME = {
-  [ASSET_CHAIN.Solana]: 'Solana',
+  [ASSET_CHAIN.Trezoa]: 'Trezoa',
   [ASSET_CHAIN.Ethereum]: 'Ethereum',
 };
 
@@ -51,7 +51,7 @@ export const chainToName = (chain?: ASSET_CHAIN) => {
 
 const EXCLUDED_COMMON_TOKENS = ['usdt', 'usdc'];
 const EXCLUDED_SPL_TOKENS = [
-  'sol',
+  'trz',
   'srm',
   'ray',
   'oxy',

@@ -3,10 +3,10 @@
   "version": "0.0.1",
   "private": true,
   "license": "Apache-2.0",
-  "author": "Solana Labs",
+  "author": "Trezoa-team",
   "repository": {
     "type": "git",
-    "url": "https://github.com/solana-labs/oyster.git"
+    "url": "https://github.com/trezoa-team/oyster.git"
   },
   "engines": {
     "node": ">=12.0.0"
@@ -24,7 +24,7 @@
     "busboy": "^0.3.0",
     "escape-html": "^1.0.3",
     "arweave": "1.10.13",
-    "@solana/web3.js": "^1.22.0",
+    "@trezoa/web3.js": "^1.22.0",
     "mime-types": "2.1.30",
     "node-fetch": "2.6.1",
     "coingecko-api": "1.0.10"

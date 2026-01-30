@@ -1,5 +1,5 @@
 import { useConnectionConfig, useConnection, useWallet } from '@oyster/common';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { IWallet, RpcContext } from '../models/api';

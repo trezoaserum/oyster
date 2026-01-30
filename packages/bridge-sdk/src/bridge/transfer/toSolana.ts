@@ -17,10 +17,10 @@ import {
   Connection,
   PublicKey,
   TransactionInstruction,
-} from '@solana/web3.js';
-import { AccountInfo } from '@solana/spl-token';
+} from '@trezoa/web3.js';
+import { AccountInfo } from '@trezoa/tpl-token';
 import { TransferRequest, ProgressUpdate } from './interface';
-import { WalletAdapter } from '@solana/wallet-base';
+import { WalletAdapter } from '@trezoa/wallet-base';
 import { BigNumber } from 'bignumber.js';
 
 export const toSolana = async (
@@ -65,7 +65,7 @@ export const toSolana = async (
       return steps.prepare(request);
     },
 
-    // creates wrapped account on solana
+    // creates wrapped account on trezoa
     prepare: async (request: TransferRequest) => {
       if (!request.info || !request.from || !wallet.publicKey) {
         return;
@@ -152,7 +152,7 @@ export const toSolana = async (
 
         if (instructions.length > 0) {
           setProgress({
-            message: 'Waiting for Solana approval...',
+            message: 'Waiting for Trezoa approval...',
             type: 'user',
             group,
             step: counter++,
@@ -167,7 +167,7 @@ export const toSolana = async (
         }
       } catch (err) {
         setProgress({
-          message: `Couldn't create Solana account!`,
+          message: `Couldn't create Trezoa account!`,
           type: 'error',
           group,
           step: counter++,
@@ -313,7 +313,7 @@ export const toSolana = async (
 
           if (isLast) {
             setProgress({
-              message: 'Awaiting completion on Solana...',
+              message: 'Awaiting completion on Trezoa...',
               type: 'wait',
               group,
               step: counter++,
@@ -339,7 +339,7 @@ export const toSolana = async (
             provider.removeListener('block', blockHandler);
             connection.removeAccountChangeListener(accountChangeListener);
             setProgress({
-              message: 'Transfer completed on Solana',
+              message: 'Transfer completed on Trezoa',
               type: 'info',
               group,
               step: counter++,

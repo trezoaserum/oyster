@@ -16,8 +16,8 @@ export const HelpView = () => {
             <p className={'q-description'}>
               Wormhole allows existing projects, platforms, and communities to
               move tokenized assets seamlessly across blockchains to benefit
-              from Solana’s high speed and low cost. Wormhole does this by
-              wrapping ERC-20 tokens, which are then usable in Solana’s low-cost
+              from Trezoa’s high speed and low cost. Wormhole does this by
+              wrapping ERC-20 tokens, which are then usable in Trezoa’s low-cost
               defi ecosystem.
             </p>
           </Col>
@@ -32,7 +32,7 @@ export const HelpView = () => {
             <Button
               className="action-button"
               onClick={() =>
-                window.open('https://github.com/solana-labs/oyster', '_blank')
+                window.open('https://github.com/trezoa-team/oyster', '_blank')
               }
             >
               View the Code
@@ -43,7 +43,7 @@ export const HelpView = () => {
               How can I integrate Wormhole into my wallet or dapp?
             </div>
             <p className={'q-description'}>
-              Wormhole is an open-source project accessible to all.
+              Wormhole is an open-source trezoa accessible to all.
             </p>
           </Col>
         </Row>

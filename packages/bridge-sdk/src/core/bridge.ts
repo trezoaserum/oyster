@@ -1,5 +1,5 @@
-import * as solanaWeb3 from '@solana/web3.js';
-import { PublicKey, TransactionInstruction } from '@solana/web3.js';
+import * as solanaWeb3 from '@trezoa/web3.js';
+import { PublicKey, TransactionInstruction } from '@trezoa/web3.js';
 import BN from 'bn.js';
 import assert from 'assert';
 // @ts-ignore
@@ -82,7 +82,7 @@ class SolanaBridge {
       data,
     });
   }
-  // fetchAssetMeta fetches the AssetMeta for an SPL token
+  // fetchAssetMeta fetches the AssetMeta for an TPL token
   async fetchAssetMeta(mint: PublicKey): Promise<AssetMeta> {
     // @ts-ignore
     let configKey = await this.getConfigKey();
@@ -192,7 +192,7 @@ class SolanaBridge {
     };
   }
 
-  // fetchAssetMeta fetches the AssetMeta for an SPL token
+  // fetchAssetMeta fetches the AssetMeta for an TPL token
   async fetchTransferProposals(tokenAccount: PublicKey): Promise<Lockup[]> {
     let accountRes = await fetch(this.endpoint, {
       method: 'POST',
@@ -254,7 +254,7 @@ class SolanaBridge {
   }
 }
 
-// Taken from https://github.com/solana-labs/solana-program-library
+// Taken from https://github.com/trezoa-team/trezoa-program-library
 // Licensed under Apache 2.0
 
 export class u64 extends BN {

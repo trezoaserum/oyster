@@ -12,7 +12,7 @@ import {
   useUserAccounts,
   useWallet
 } from '@oyster/common';
-import { TokenInfo } from '@solana/spl-token-registry';
+import { TokenInfo } from '@trezoa/tpl-token-registry';
 
 export const TokenSelectModal = (props: {
   onSelectToken: (token: string) => void;
@@ -43,7 +43,7 @@ export const TokenSelectModal = (props: {
               const ethToken = ethTokenMap.get(token.extensions.address.toLowerCase())
               if (ethToken){
                 const name = `${ethToken.name} (Wormhole)`;
-                tokens.push({token: {...ethToken, name}, chain: ASSET_CHAIN.Solana})
+                tokens.push({token: {...ethToken, name}, chain: ASSET_CHAIN.Trezoa})
               } else {
                 console.log("Wormhole token without contract info: ", token)
               }
@@ -148,7 +148,7 @@ export const TokenSelectModal = (props: {
           autoFocus
           ref={inputRef}
           className={'input-token-search'}
-          placeholder={'SOL, SRM, ... etc'}
+          placeholder={'TRZ, SRM, ... etc'}
           value={search}
           onChange={e => {
             e.persist();

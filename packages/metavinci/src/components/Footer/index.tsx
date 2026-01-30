@@ -10,14 +10,14 @@ export const Footer = () => {
       <Button
         shape={'circle'}
         target={'_blank'}
-        href={'https://github.com/solana-labs/oyster'}
+        href={'https://github.com/trezoa-team/oyster'}
         icon={<GithubOutlined />}
         style={{ marginRight: '20px' }}
       ></Button>
       <Button
         shape={'circle'}
         target={'_blank'}
-        href={'https://twitter.com/solana'}
+        href={'https://twitter.com/trezoa'}
         icon={<TwitterOutlined />}
       ></Button>
     </div>

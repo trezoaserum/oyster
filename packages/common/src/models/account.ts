@@ -3,9 +3,9 @@ import {
   AccountInfo,
   PublicKey,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 
-import { AccountInfo as TokenAccountInfo, Token, u64 } from '@solana/spl-token';
+import { AccountInfo as TokenAccountInfo, Token, u64 } from '@trezoa/tpl-token';
 import { TOKEN_PROGRAM_ID } from '../utils/ids';
 import BufferLayout from 'buffer-layout';
 import BN from 'bn.js';

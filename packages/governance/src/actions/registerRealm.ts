@@ -1,4 +1,4 @@
-import { PublicKey, TransactionInstruction } from '@solana/web3.js';
+import { PublicKey, TransactionInstruction } from '@trezoa/web3.js';
 import BN from 'bn.js';
 import { MintMaxVoteWeightSource } from '../models/accounts';
 import { RpcContext } from '../models/api';

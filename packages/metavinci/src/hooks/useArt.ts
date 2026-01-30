@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { useMeta } from '../contexts';
 import { Art } from '../types';
 import { Metadata } from '@oyster/common';

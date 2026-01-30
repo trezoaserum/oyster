@@ -1,7 +1,7 @@
 import React from 'react';
 import { calculateDepositAPY, LendingReserve } from '../../models/lending';
 import { Card, Col, Row, Statistic } from 'antd';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import './style.less';
 import { GUTTER, LABELS } from '../../constants';
 import { ReserveUtilizationChart } from './../../components/ReserveUtilizationChart';

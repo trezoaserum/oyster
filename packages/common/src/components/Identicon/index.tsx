@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import Jazzicon from 'jazzicon';
 import bs58 from 'bs58';
 import './style.css';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 
 export const Identicon = (props: {
   address?: string | PublicKey;

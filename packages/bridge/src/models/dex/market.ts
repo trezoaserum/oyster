@@ -1,6 +1,6 @@
 import { contexts, ParsedAccountBase } from '@oyster/common';
-import { Market, MARKETS, Orderbook } from '@project-serum/serum';
-import { AccountInfo, PublicKey } from '@solana/web3.js';
+import { Market, MARKETS, Orderbook } from '@trezoa-serum/serum';
+import { AccountInfo, PublicKey } from '@trezoa/web3.js';
 const { MintParser, cache } = contexts.Accounts;
 
 export const OrderBookParser = (id: PublicKey, acc: AccountInfo<Buffer>) => {

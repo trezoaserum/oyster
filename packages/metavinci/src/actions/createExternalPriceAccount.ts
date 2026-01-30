@@ -4,10 +4,10 @@ import {
   PublicKey,
   SystemProgram,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { utils, actions, createMint, VAULT_SCHEMA } from '@oyster/common';
 
-import { MintLayout } from '@solana/spl-token';
+import { MintLayout } from '@trezoa/tpl-token';
 import BN from 'bn.js';
 const {
   updateExternalPriceAccount,

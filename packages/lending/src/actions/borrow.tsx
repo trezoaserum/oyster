@@ -3,7 +3,7 @@ import {
   Connection,
   PublicKey,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import {
   contexts,
   utils,
@@ -17,7 +17,7 @@ import {
   accrueInterestInstruction,
   LendingReserve,
 } from './../models/lending/reserve';
-import { AccountLayout, MintInfo, MintLayout } from '@solana/spl-token';
+import { AccountLayout, MintInfo, MintLayout } from '@trezoa/tpl-token';
 
 import { createUninitializedObligation } from './obligation';
 

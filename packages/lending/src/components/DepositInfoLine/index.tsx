@@ -3,7 +3,7 @@ import { useUserBalance, useUserCollateralBalance } from './../../hooks';
 import { calculateDepositAPY, LendingReserve } from '../../models/lending';
 import { Card, Col, Row, Statistic } from 'antd';
 import './style.less';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { GUTTER } from '../../constants';
 import { utils, hooks } from '@oyster/common';
 const { formatNumber, formatPct } = utils;

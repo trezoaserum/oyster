@@ -1,9 +1,9 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { useEffect, useMemo, useState } from 'react';
 import { LendingReserve, LendingReserveParser } from '../models/lending';
 
 import { contexts, utils, ParsedAccount } from '@oyster/common';
-import { TokenInfo } from '@solana/spl-token-registry';
+import { TokenInfo } from '@trezoa/tpl-token-registry';
 
 const { cache } = contexts.Accounts;
 const { useConnectionConfig } = contexts.Connection;

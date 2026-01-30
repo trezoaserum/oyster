@@ -3,7 +3,7 @@ import {
   getVerboseTokenName,
   KnownTokenMap,
 } from '@oyster/common';
-import { TokenInfo } from '@solana/spl-token-registry';
+import { TokenInfo } from '@trezoa/tpl-token-registry';
 import { COINGECKO_COIN_PRICE_API } from '../contexts/coingecko';
 
 export const getAssetName = (
@@ -12,7 +12,7 @@ export const getAssetName = (
   solanaTokens: KnownTokenMap,
   ethTokens: KnownTokenMap,
 ) => {
-  if (assetChain === ASSET_CHAIN.Solana)
+  if (assetChain === ASSET_CHAIN.Trezoa)
     return getVerboseTokenName(solanaTokens, parsedAssetAddress);
   else return getVerboseTokenName(ethTokens, `0x${parsedAssetAddress}`);
 };
@@ -26,24 +26,24 @@ export const getAssetTokenSymbol = (
   solanaTokens: KnownTokenMap,
   ethTokens: KnownTokenMap,
 ) => {
-  if (assetChain === ASSET_CHAIN.Solana)
+  if (assetChain === ASSET_CHAIN.Trezoa)
     return getTokenName(solanaTokens, parsedAssetAddress);
   else return getTokenName(ethTokens, `0x${parsedAssetAddress}`);
 };
 
 export const solanaToUSD = async (amount: number): Promise<number> => {
-  const url = `${COINGECKO_COIN_PRICE_API}?ids=solana&vs_currencies=usd`
+  const url = `${COINGECKO_COIN_PRICE_API}?ids=trezoa&vs_currencies=usd`
   const resp = await window.fetch(url).then(resp => resp.json())
-  return amount * resp.solana.usd
+  return amount * resp.trezoa.usd
 }
 
 export enum ASSET_CHAIN {
-  Solana = 1,
+  Trezoa = 1,
   Ethereum = 2,
 }
 
 const CHAIN_NAME = {
-  [ASSET_CHAIN.Solana]: 'Solana',
+  [ASSET_CHAIN.Trezoa]: 'Trezoa',
   [ASSET_CHAIN.Ethereum]: 'Ethereum',
 };
 
@@ -75,13 +75,13 @@ export async function getAssetCostToStore(files: File[]) {
   const conversionRates = JSON.parse(
     await (
       await fetch(
-        'https://api.coingecko.com/api/v3/simple/price?ids=solana,arweave&vs_currencies=usd',
+        'https://api.coingecko.com/api/v3/simple/price?ids=trezoa,arweave&vs_currencies=usd',
       )
     ).text(),
   );
 
   // To figure out how many lamports are required, multiply ar byte cost by this number
-  const arMultiplier = conversionRates.arweave.usd / conversionRates.solana.usd;
+  const arMultiplier = conversionRates.arweave.usd / conversionRates.trezoa.usd;
   console.log('Ar mult', arMultiplier);
   // Add 10% padding for safety and slippage in price.
   // We also always make a manifest file, which, though tiny, needs payment.

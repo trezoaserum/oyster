@@ -22,8 +22,8 @@ import { TokenChain } from '../TokenDisplay/tokenChain';
 import bs58 from 'bs58';
 import { SyncOutlined } from '@ant-design/icons';
 import { typeToIcon } from '../Transfer';
-import { ProgressUpdate } from '@solana/bridge-sdk';
-import { WormholeFactory } from '@solana/bridge-sdk';
+import { ProgressUpdate } from '@trezoa/bridge-sdk';
+import { WormholeFactory } from '@trezoa/bridge-sdk';
 import { useEthereum } from '../../contexts';
 import { useBridge } from '../../contexts/bridge';
 
@@ -67,7 +67,7 @@ export const RecentTransactionsTable = (props: {
               <Identicon
                 style={{ width: '50' }}
                 address={
-                  record.chain === ASSET_CHAIN.Solana
+                  record.chain === ASSET_CHAIN.Trezoa
                     ? record.address
                     : bs58.encode(Buffer.from(record.address))
                 }
@@ -87,9 +87,9 @@ export const RecentTransactionsTable = (props: {
         return {
           props: { style: {} },
           children:
-            record.lockup.assetChain === ASSET_CHAIN.Solana ? (
+            record.lockup.assetChain === ASSET_CHAIN.Trezoa ? (
               <a
-                href={`https://explorer.solana.com/address/${record.address}`}
+                href={`https://explorer.trezoa.com/address/${record.address}`}
                 // eslint-disable-next-line react/jsx-no-target-blank
                 target="_blank"
                 title={urlText}

@@ -6,7 +6,7 @@ import {
   METADATA_PREFIX,
   EDITION,
 } from '@oyster/common';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import BN from 'bn.js';
 import { serialize, BinaryReader, BinaryWriter } from 'borsh';
 
@@ -18,7 +18,7 @@ export * from './redeemOpenEditionBid';
 export * from './startAuction';
 export * from './validateSafetyDepositBox';
 
-export const METAPLEX_PREFIX = 'metaplex';
+export const METAPLEX_PREFIX = 'trezoaplex';
 export const ORIGINAL_AUTHORITY_LOOKUP_SIZE = 33;
 
 export enum MetaplexKey {
@@ -333,7 +333,7 @@ export async function getAuctionManagerKey(
   return (
     await PublicKey.findProgramAddress(
       [Buffer.from(METAPLEX_PREFIX), auctionKey.toBuffer()],
-      PROGRAM_IDS.metaplex,
+      PROGRAM_IDS.trezoaplex,
     )
   )[0];
 }
@@ -385,7 +385,7 @@ export async function getBidderKeys(
         auctionKey.toBuffer(),
         bidMetadata.toBuffer(),
       ],
-      PROGRAM_IDS.metaplex,
+      PROGRAM_IDS.trezoaplex,
     )
   )[0];
 
@@ -405,7 +405,7 @@ export async function getOriginalAuthority(
         auctionKey.toBuffer(),
         metadata.toBuffer(),
       ],
-      PROGRAM_IDS.metaplex,
+      PROGRAM_IDS.trezoaplex,
     )
   )[0];
 }

@@ -1,6 +1,6 @@
-// Copied from Explorer code https://github.com/solana-labs/solana/blob/master/explorer/src/validators/accounts/token.ts
+// Copied from Explorer code https://github.com/trezoa-team/trezoa/blob/master/explorer/src/validators/accounts/token.ts
 
-import { ParsedAccountData, AccountInfo, PublicKey } from '@solana/web3.js';
+import { ParsedAccountData, AccountInfo, PublicKey } from '@trezoa/web3.js';
 import {
   Infer,
   number,
@@ -39,8 +39,8 @@ export function validateTokenAccount(
   info: AccountInfo<Buffer | ParsedAccountData>,
   mint: PublicKey | undefined,
 ) {
-  if (!('parsed' in info.data && info.data.program === 'spl-token')) {
-    throw new Error('Invalid spl token account');
+  if (!('parsed' in info.data && info.data.program === 'tpl-token')) {
+    throw new Error('Invalid tpl token account');
   }
 
   let tokenAccount: TokenAccountInfo;
@@ -48,7 +48,7 @@ export function validateTokenAccount(
   try {
     tokenAccount = create(info.data.parsed.info, TokenAccountInfo);
   } catch {
-    throw new Error('Invalid spl token account');
+    throw new Error('Invalid tpl token account');
   }
 
   if (mint && tokenAccount.mint.toBase58() !== mint.toBase58()) {

@@ -10,7 +10,7 @@ import {
   LendingObligationParser,
 } from './../models/lending';
 
-import { PublicKey, AccountInfo } from '@solana/web3.js';
+import { PublicKey, AccountInfo } from '@trezoa/web3.js';
 import { DexMarketParser } from '../models/dex';
 import { usePrecacheMarket } from './market';
 import { useLendingReserves } from '../hooks';

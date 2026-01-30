@@ -13,7 +13,7 @@ export const TokenChain = (props: {
       src={
         chain === ASSET_CHAIN.Ethereum
           ? '/blockchains/ETH.svg'
-          : '/blockchains/solana.webp'
+          : '/blockchains/trezoa.webp'
       }
     />
   );

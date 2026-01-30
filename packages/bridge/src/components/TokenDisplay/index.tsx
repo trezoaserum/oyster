@@ -1,5 +1,5 @@
 import { useConnectionConfig } from '@oyster/common';
-import { TokenInfo } from '@solana/spl-token-registry';
+import { TokenInfo } from '@trezoa/tpl-token-registry';
 import { debug } from 'console';
 import React from 'react';
 import { useEthereum } from '../../contexts';

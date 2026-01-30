@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { Identicon } from '../Identicon';
-import { LAMPORTS_PER_SOL } from '@solana/web3.js';
+import { LAMPORTS_PER_SOL } from '@trezoa/web3.js';
 import { useWallet } from '../../contexts/wallet';
 import { useNativeAccount } from '../../contexts/accounts';
 import { formatNumber, shortenAddress } from '../../utils';
@@ -62,7 +62,7 @@ export const CurrentUserBadge = (props: {
     <div className="wallet-wrapper">
       {props.showBalance && (
         <span>
-          {formatNumber.format((account?.lamports || 0) / LAMPORTS_PER_SOL)} SOL
+          {formatNumber.format((account?.lamports || 0) / LAMPORTS_PER_SOL)} TRZ
         </span>
       )}
 

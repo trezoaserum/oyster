@@ -3,7 +3,7 @@ import {
   Connection,
   PublicKey,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import {
   actions,
   Metadata,
@@ -18,7 +18,7 @@ import {
   Edition,
 } from '@oyster/common';
 
-import { AccountLayout } from '@solana/spl-token';
+import { AccountLayout } from '@trezoa/tpl-token';
 import BN from 'bn.js';
 import {
   AuctionManagerSettings,
@@ -26,7 +26,7 @@ import {
   initAuctionManager,
   startAuction,
   validateSafetyDepositBox,
-} from '../models/metaplex';
+} from '../models/trezoaplex';
 import { createVault } from './createVault';
 import { closeVault } from './closeVault';
 import { addTokensToVault } from './addTokensToVault';

@@ -7,8 +7,8 @@ import React, {
 } from 'react';
 import { useConnection } from '../contexts/connection';
 import { useWallet } from '../contexts/wallet';
-import { AccountInfo, Connection, PublicKey } from '@solana/web3.js';
-import { AccountLayout, MintInfo, MintLayout, u64 } from '@solana/spl-token';
+import { AccountInfo, Connection, PublicKey } from '@trezoa/web3.js';
+import { AccountLayout, MintInfo, MintLayout, u64 } from '@trezoa/tpl-token';
 import { TokenAccount } from '../models';
 import { chunks } from '../utils/utils';
 import { EventEmitter } from '../utils/eventEmitter';
@@ -607,7 +607,7 @@ export function useAccount(pubKey?: PublicKey) {
   return account;
 }
 
-// TODO: expose in spl package
+// TODO: expose in tpl package
 export const deserializeAccount = (data: Buffer) => {
   const accountInfo = AccountLayout.decode(data);
   accountInfo.mint = new PublicKey(accountInfo.mint);
@@ -642,7 +642,7 @@ export const deserializeAccount = (data: Buffer) => {
   return accountInfo;
 };
 
-// TODO: expose in spl package
+// TODO: expose in tpl package
 export const deserializeMint = (data: Buffer) => {
   if (data.length !== MintLayout.span) {
     throw new Error('Not a valid Mint');

@@ -4,8 +4,8 @@ import { POOLS_WITH_AIRDROP } from './../models/airdrops';
 
 import { getPoolName } from '../utils/utils';
 
-import { Market, MARKETS, Orderbook, TOKEN_MINTS } from '@project-serum/serum';
-import { AccountInfo, Connection, PublicKey } from '@solana/web3.js';
+import { Market, MARKETS, Orderbook, TOKEN_MINTS } from '@trezoa-serum/serum';
+import { AccountInfo, Connection, PublicKey } from '@trezoa/web3.js';
 import { useMemo } from 'react';
 
 import {

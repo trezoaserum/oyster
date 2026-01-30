@@ -6,7 +6,7 @@ import {
   SYSVAR_INSTRUCTIONS_PUBKEY,
   SYSVAR_RENT_PUBKEY,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import BN from 'bn.js';
 import * as BufferLayout from 'buffer-layout';
 import { padBuffer } from './helpers';
@@ -101,7 +101,7 @@ export const createLockAssetInstruction = async (
     { pubkey: payer, isSigner: true, isWritable: true },
   ];
 
-  if (asset.chain === ASSET_CHAIN.Solana) {
+  if (asset.chain === ASSET_CHAIN.Trezoa) {
     // @ts-ignore
     let custodyKey = (
       await PublicKey.findProgramAddress(
